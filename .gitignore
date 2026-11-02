@@ -1,0 +1,19 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported builds
+build/
+export/
+*.pck
+*.wasm
+
+# Local user configs
+_bmad/config.user.toml
+_bmad/custom/config.user.toml
+.aider*
+!.aider.conf.yml
+.env
+__pycache__/
+*.py[cod]
+.workbuddy/

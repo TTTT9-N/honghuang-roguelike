@@ -1,0 +1,8 @@
+# Aider configuration for Godot 4.7 + BMAD workflow
+git: true
+auto-commits: true
+dirty-commits: false
+attribute-author: false
+attribute-committer: false
+map-tokens: 2048
+subtree-only: false
