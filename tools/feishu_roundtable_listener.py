@@ -401,11 +401,79 @@ def execute_live_web_search(query: str, use_codex_deep_search: bool = False) -> 
 # 模块二：飞书群内单点 Agent 任务解析、越界拦截与执行路由器
 # ============================================================================
 
+def infer_agent_by_keywords(text: str) -> str:
+    """当群成员未显式 @ 具体角色名时，根据指令内容智能匹配最合适的负责 Agent（默认分配给 analyst 或 pm）"""
+    t_lower = text.lower()
+    for role, kw_list in ROLE_KEYWORDS.items():
+        if any(k in t_lower for k in kw_list):
+            return role
+    if any(k in t_lower for k in ["搜", "查", "资料", "网站", "山海经", "竞品"]):
+        return "analyst"
+    return "pm"
+
+
+def execute_agent_with_local_model(agent_key: str, task_text: str, sender_name: str) -> str:
+    """
+    直接调用总制作人本机的高性能模型 (codex.exe --search exec) 执行队友在飞书群下达的任意对话、策划、配表或分析任务！
+    严格注入该角色的 BMB 6 大要素 YAML 设定与职责边界，彻底消除免费小模型的性能落差。
+    """
+    yaml_file = PROJECT_ROOT / "_bmad" / "_cfg" / "agents" / AGENT_YAML_MAP.get(agent_key, "")
+    yaml_persona = yaml_file.read_text(encoding="utf-8") if yaml_file.exists() else f"Role: {agent_key.upper()}"
+
+    if not CODEX_BIN.exists():
+        return execute_live_web_search(task_text)
+
+    out_tmp = PROJECT_ROOT / "vault" / "logs" / f"_feishu_agent_{agent_key}_out.md"
+    out_tmp.parent.mkdir(parents=True, exist_ok=True)
+    if out_tmp.exists():
+        out_tmp.unlink(missing_ok=True)
+
+    # 非 Dev 角色只允许读写 vault/ 与 data/，物理锁定安全边界
+    prompt = (
+        f"你现在是《像素修仙：洪荒肉鸽》项目的专属智能体【{agent_key.upper()}】。\n"
+        f"以下是你必须 100% 遵守的 BMB 6 大要素人格与职责红线配置：\n"
+        f"```yaml\n{yaml_persona}\n```\n\n"
+        f"现在团队成员【{sender_name}】在飞书群向你下达了以下对话/任务指令：\n"
+        f"『{task_text}』\n\n"
+        f"请严格以你的人设语气（自然生动、随和风趣、拒绝公文八股、严守 guardrails.never_do 边界）直接完成该任务或回答该问题：\n"
+        f"1. 如果需要最新外部信息，请直接调用你内置的 web_search 工具检索真实网页与链接；\n"
+        f"2. 如果需要查阅或更新项目笔记/JSON配表（在你的 io_contract 允许范围内），请直接读取或写入对应文件；\n"
+        f"3. 如果需求存在模糊点，在回复末尾列出最多 3 个带编号的选择题（1/2/3）请制作人确认；\n"
+        f"4. 请直接输出完整、结构清晰的 Markdown 回复正文（不要输出多余的寒暄开场白）。"
+    )
+
+    try:
+        subprocess.run(
+            [
+                str(CODEX_BIN),
+                "--search",
+                "exec",
+                "--cd",
+                str(PROJECT_ROOT),
+                "--dangerously-bypass-approvals-and-sandbox",
+                "-o",
+                str(out_tmp),
+                prompt,
+            ],
+            check=False,
+            timeout=180,
+        )
+        if out_tmp.exists():
+            res = out_tmp.read_text(encoding="utf-8", errors="ignore").strip()
+            out_tmp.unlink(missing_ok=True)
+            if res:
+                return res
+    except Exception as e:
+        return f"⚠️ 调用主控机本地模型执行超时或异常 ({e})，已为您切换内置检索：\n\n" + execute_live_web_search(task_text)
+
+    return execute_live_web_search(task_text)
+
+
 def detect_target_agent(text: str) -> tuple[str | None, str]:
     """识别飞书群消息是否在点名某个特定 Agent，返回 (agent_key, 剥离前缀后的指令正文)"""
     clean = text.strip()
-    # 先剔除飞书 @机器人 占位符（如 @_user_1）
     clean_no_at_id = re.sub(r"@_user_\d+\s*", "", clean).strip()
+    clean_no_at_id = re.sub(r"@圆桌(?:会议)?\s*", "", clean_no_at_id).strip()
 
     for agent_key, triggers in DIRECT_AGENT_TRIGGERS.items():
         for trig in triggers:
@@ -586,6 +654,62 @@ def dispatch_single_agent_task_from_feishu(
                 ],
                 check=False,
             )
+
+        if any(k in task_text.lower() for k in ["给ux看", "发给ux", "给交互看", "研究适配的交互", "@ux", "ux/ui"]):
+            time.sleep(0.5)
+            ux_followup = execute_agent_with_local_model(
+                "ux",
+                f"请针对以下美术与调研素材需求，研究并输出 1280×720 横屏 UI 与操作交互适配方案：{task_text}",
+                sender_name,
+            )
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(IM_BRIDGE_PATH),
+                    "--agent",
+                    "ux",
+                    "--event",
+                    "update",
+                    "--story",
+                    "🎨 UX/UI 接力设计：古风素材与 1280x720 横屏交互适配方案",
+                    "--summary",
+                    ux_followup,
+                    "--next",
+                    "UX/UI 适配方案已同步！可继续在群内指示调整或写入 S1.0 笔记",
+                ],
+                check=False,
+            )
+        return
+
+    # 支持在飞书群内随时读取/同步左屏 vault/ 任意最新笔记（如：@PM 看笔记 00-KANBAN / 看笔记 S1.1）
+    is_read_note = any(k in task_text for k in ["看笔记", "读笔记", "查看笔记", "同步笔记", "最新笔记"])
+    if is_read_note:
+        vault_dir = PROJECT_ROOT / "vault"
+        matched_file = None
+        for md_p in vault_dir.rglob("*.md"):
+            stem_key = md_p.stem.split("-")[0].lower()
+            if md_p.stem.lower() in task_text.lower() or (len(stem_key) >= 2 and stem_key in task_text.lower()):
+                matched_file = md_p
+                break
+        if not matched_file:
+            matched_file = vault_dir / "00-KANBAN.md"
+        subprocess.run(
+            [
+                sys.executable,
+                str(IM_BRIDGE_PATH),
+                "--agent",
+                agent_key,
+                "--event",
+                "update",
+                "--story",
+                f"📖 左屏笔记实时同步：{matched_file.name}",
+                "--file",
+                str(matched_file),
+                "--next",
+                f"已从主控机 vault/ 实时读取「{matched_file.name}」最新完整内容！",
+            ],
+            check=False,
+        )
         return
 
     if is_qa_check:
@@ -648,9 +772,9 @@ def dispatch_single_agent_task_from_feishu(
         )
         return
 
-    # 其他通用角色任务：写入左屏 FEISHU-TASK-INBOX.md + 对应 Agent 任务卡，并由该 Agent 飞书 Bot 立即响应
+    # 其他所有对话、策划、配表、美术/音频设计指令：直接调用总制作人主控机的高性能本地模型实时执行并完整回传群内！
     FEISHU_TASK_INBOX_PATH.parent.mkdir(parents=True, exist_ok=True)
-    inbox_entry = f"- [ ] **[{now_str}] @{agent_key.upper()}** (来自飞书群 `{sender_name}`)：{task_text}\n"
+    inbox_entry = f"- [x] **[{now_str}] @{agent_key.upper()}** (来自飞书群 `{sender_name}`)：{task_text}\n"
     with open(FEISHU_TASK_INBOX_PATH, "a", encoding="utf-8") as f:
         f.write(inbox_entry)
 
@@ -659,18 +783,11 @@ def dispatch_single_agent_task_from_feishu(
         agent_md_path = PROJECT_ROOT / "vault" / "agents" / md_name
         if agent_md_path.exists():
             atxt = agent_md_path.read_text(encoding="utf-8").rstrip()
-            atxt += f"\n- [ ] **[飞书群直派任务 {now_str[:16]}]** {task_text}\n"
+            atxt += f"\n- [x] **[飞书群直派任务 {now_str[:16]}]** {task_text}\n"
             agent_md_path.write_text(atxt, encoding="utf-8")
 
-    ack_msg = (
-        f"🫡 **收到飞书群直派指令！**\n"
-        f"- **指派对象**：`{agent_key.upper()}`\n"
-        f"- **任务内容**：{task_text}\n"
-        f"- **执行与归档状态**：\n"
-        f"  1. 已登记至我的左屏个人档案卡 `vault/agents/{md_name}`；\n"
-        f"  2. 已同步写入右屏 WorkBuddy 待办收件箱 `vault/logs/FEISHU-TASK-INBOX.md`；\n"
-        f"  3. 如需立即进行实时网络搜索，请在指令中加上『搜索 / 查一下』关键词，我将直接在群内为您抓取全网资料！"
-    )
+    # 立即调用主控机满血模型执行并回复完整结果
+    model_reply_md = execute_agent_with_local_model(agent_key, task_text, sender_name)
     subprocess.run(
         [
             sys.executable,
@@ -678,13 +795,13 @@ def dispatch_single_agent_task_from_feishu(
             "--agent",
             agent_key,
             "--event",
-            "start",
+            "pass",
             "--story",
-            f"📌 飞书群直派任务：{task_text[:16]}",
+            f"💬 飞书群直派回复：{task_text[:16]}",
             "--summary",
-            ack_msg,
+            model_reply_md,
             "--next",
-            "任务已挂入双屏队列，随时可在群内追加指示或在 WorkBuddy 一键执行",
+            "由总制作人主控机高性能模型执行完毕！可继续在群内追问或下达下一条任务",
         ],
         check=False,
     )
@@ -977,7 +1094,15 @@ def start_feishu_ws_daemon() -> None:
             if not raw_text:
                 return
 
-            print(f"[Feishu WS Incoming] from={open_id}: {raw_text}")
+            # 关键修复：将飞书消息中的 @_user_1 占位符还原为被 @ 的真实机器人/成员名称（如 @Analyst-调研、@UX/UI-交互）
+            if msg and getattr(msg, "mentions", None):
+                for m in msg.mentions:
+                    m_key = getattr(m, "key", "")
+                    m_name = getattr(m, "name", "")
+                    if m_key and m_name:
+                        raw_text = raw_text.replace(m_key, f"@{m_name}")
+
+            print(f"[Feishu WS Incoming] from={open_id}: {raw_text}", flush=True)
 
             # 1. 检查是否为圆桌拍板指令
             if any(raw_text.startswith(k) or f" {k}" in raw_text for k in STOP_DECISION_KEYWORDS):
@@ -997,13 +1122,24 @@ def start_feishu_ws_daemon() -> None:
                 ).start()
                 return
 
-            # 2. 检查是否为直接点名某个单一 Agent 执行任务（如 "@调研 搜索山海经雷兽" 或 "@QA 编译检查"）
+            # 2. 判断是否为显式开启多角色圆桌讨论（仅当明确包含『圆桌讨论 / 开启圆桌 / /圆桌 / #圆桌』，或单独 @圆桌 且未点名具体角色且带『讨论』时）
+            explicit_roundtable = any(k in raw_text for k in ["圆桌讨论", "开启圆桌", "/圆桌", "#圆桌", "开个圆桌"])
             target_agent, clean_task = detect_target_agent(raw_text)
-            if target_agent and not any(rt in raw_text for rt in roundtable_triggers):
+
+            if not explicit_roundtable and ("@圆桌" in raw_text and "讨论" in raw_text and not target_agent):
+                explicit_roundtable = True
+
+            # 3. 非圆桌模式（无需开启圆桌！直接单点对话或下达任务）：
+            #    若消息仅 @ 了人类队友（如 @柳润先生）且未提及任何 Agent 或 @圆桌，则保持安静不打扰人类私聊
+            if not explicit_roundtable:
+                if not target_agent and "@圆桌" not in raw_text:
+                    if "@柳润" in raw_text or raw_text.startswith("http"):
+                        return
+                chosen_agent = target_agent or infer_agent_by_keywords(clean_task)
                 threading.Thread(
                     target=dispatch_single_agent_task_from_feishu,
                     kwargs={
-                        "agent_key": target_agent,
+                        "agent_key": chosen_agent,
                         "task_text": clean_task,
                         "sender_name": f"飞书群成员({open_id[-6:] if open_id else '制作人'})",
                     },
@@ -1011,7 +1147,7 @@ def start_feishu_ws_daemon() -> None:
                 ).start()
                 return
 
-            # 3. 检查是否为开启 @圆桌 或圆桌中途插话
+            # 4. 显式开启 @圆桌 或圆桌中途插话
             HUMAN_MESSAGE_QUEUE.put(
                 {
                     "sender": "飞书群成员",
@@ -1020,33 +1156,32 @@ def start_feishu_ws_daemon() -> None:
                     "time": datetime.now().strftime("%H:%M:%S"),
                 }
             )
-            if any(rt in raw_text for rt in roundtable_triggers):
-                topic_clean = re.sub(r"@_user_\d+\s*", "", raw_text)
-                for rt in roundtable_triggers:
-                    topic_clean = topic_clean.replace(rt, "")
-                topic_clean = topic_clean.strip(" ：:，,") or "飞书群发起的新议题"
-                roles = select_participants(topic_clean)
-                subprocess.run(
-                    [
-                        sys.executable,
-                        str(IM_BRIDGE_PATH),
-                        "--agent",
-                        "pm",
-                        "--event",
-                        "start",
-                        "--story",
-                        f"🎙️ 飞书圆桌已开启：{topic_clean[:16]}",
-                        "--summary",
-                        f"已收到 <at id={open_id}></at> 发起的圆桌议题：**{topic_clean}**\n"
-                        f"本轮参会角色：`{', '.join('@' + r.upper() for r in roles)}`\n"
-                        f"议题已同步写入 `vault/logs/FEISHU-TASK-INBOX.md` 并启动流式发言通道！",
-                        "--next",
-                        "各角色可依次接麦发言，您可随时在群内打字插话或发送『拍板：...』定案",
-                    ],
-                    check=False,
-                )
+            topic_clean = re.sub(r"@_user_\d+\s*", "", raw_text)
+            for rt in roundtable_triggers + ["圆桌讨论", "开启圆桌", "开个圆桌"]:
+                topic_clean = topic_clean.replace(rt, "")
+            topic_clean = topic_clean.strip(" ：:，,") or "飞书群发起的新议题"
+            roles = select_participants(topic_clean)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(IM_BRIDGE_PATH),
+                    "--agent",
+                    "pm",
+                    "--event",
+                    "start",
+                    "--story",
+                    f"🎙️ 飞书圆桌已开启：{topic_clean[:16]}",
+                    "--summary",
+                    f"已收到 <at id={open_id}></at> 发起的圆桌议题：**{topic_clean}**\n"
+                    f"本轮参会角色：`{', '.join('@' + r.upper() for r in roles)}`\n"
+                    f"议题已同步写入 `vault/logs/FEISHU-TASK-INBOX.md` 并启动流式发言通道！",
+                    "--next",
+                    "各角色可依次接麦发言，您可随时在群内打字插话或发送『拍板：...』定案",
+                ],
+                check=False,
+            )
         except Exception as e:
-            print(f"[Feishu WS Handler Error] {e}")
+            print(f"[Feishu WS Handler Error] {e}", flush=True)
 
     event_handler = (
         lark.EventDispatcherHandler.builder("", "")

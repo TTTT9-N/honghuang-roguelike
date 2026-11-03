@@ -40,15 +40,19 @@ flowchart LR
 ## 二、 `EventBus.gd` 全局信号契约表 (Autoload: `EventBus`)
 
 ```gdscript
-# 1. 幸存者清屏生存与怪潮生命周期信号
+# 1. 幸存者清屏生存、神识托管挂机与怪潮生命周期信号
 signal wave_started(wave_index: int, duration: float, spawn_rate: float)
+signal auto_pilot_toggled(enabled: bool)
+signal vfx_opacity_toggled(half_transparent: bool)
 signal enemy_damaged(enemy_id: int, amount: float, is_crit: bool, element_tag: String)
 signal enemy_killed(enemy_id: int, world_pos: Vector2, drop_exp: int)
 signal exp_orb_collected(exp_amount: int)
 signal player_level_up(new_level: int, draft_options: Array)
 
-# 2. Noita式法器槽位编译与乾坤八卦炉合成信号
-signal wand_slots_updated(wand_id: String, slot_spell_ids: Array)
+# 2. Noita式单本命法器 + 4格储物袋随时拖拽编译与乾坤八卦炉合成信号
+signal wand_edit_mode_toggled(is_editing_paused: bool)
+signal wand_slots_updated(wand_id: String, active_slot_ids: Array, bag_slot_ids: Array)
+signal wand_stat_upgraded(wand_id: String, stat_key: String, delta_val: float)
 signal spell_cast_triggered(origin_pos: Vector2, target_pos: Vector2, compiled_cast_block: Dictionary)
 signal trigger_payload_detonated(hit_pos: Vector2, nested_cast_block: Dictionary)
 signal furnace_fuse_requested(spell_id_a: String, spell_id_b: String)
@@ -64,7 +68,7 @@ signal ai_event_choice_made(event_id: String, choice_index: int, outcome: Dictio
 
 ## 三、 本命法器与法术原语 JSON Schema 契约 (`res://data/wands.json` & `skills.json`)
 
-### 1. 本命法器容器 Schema (`res://data/wands.json`，对标 Noita 魔杖)
+### 1. 本命法器容器与备用储物袋 Schema (`res://data/wands.json`，单本命法器 + 4格储物袋)
 ```json
 {
   "wand_id": "wand_qingping_box",
@@ -72,13 +76,15 @@ signal ai_event_choice_made(event_id: String, choice_index: int, outcome: Dictio
   "is_shuffle": false,
   "spells_per_cast": 1,
   "capacity": 6,
+  "bag_capacity": 4,
   "cast_delay": 0.15,
   "recharge_time": 0.60,
   "mana_max": 300.0,
   "mana_charge_speed": 120.0,
   "spread_deg": 0.0,
   "always_cast_spell_id": "",
-  "initial_slots": ["trigger_qingping_sword", "multicast_triple", "mod_thunder_chain", "proj_samadhi_fire"]
+  "initial_slots": ["trigger_qingping_sword", "multicast_triple", "mod_thunder_chain", "proj_samadhi_fire"],
+  "initial_bag_slots": ["mod_giant_sword", "proj_xuanyin_ice"]
 }
 ```
 

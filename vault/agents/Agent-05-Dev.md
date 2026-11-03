@@ -2,7 +2,7 @@
 agent_id: bmad-agent-dev
 role_slot: "05 - 主程开发 (Dev)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "待命 (Ready)"
+task_status: "🔥 执行中：S1.1-T3 (EventBus.gd & DataManager.gd)"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-dev.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-dev.toml"
 invoke_cmd: "@Agent-05-Dev (或 @dev / @05)"
@@ -72,3 +72,8 @@ handoff_checklist:
   - "[ ] 新增/修改的所有 `.gd` 文件是否均 <= 200 行、全部带显式静态类型声明且 100% 遵循 `02-CONTRACTS.md` 信号签名？"
   - "[ ] 是否已在对应 Story 卡底部追加 `## 🤖 Workbuddy 施工日志`、将卡片拨入『🛡️ QA测试』列并通过 Dev-开发 飞书 Bot 播报？"
 `
+
+## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
+- [ ] **[S1.1-T3 · P0 立即执行]** 编写 `res://src/core/EventBus.gd` 与 `DataManager.gd`（Autoload 全局挂载，校验加载 `wands.json` 与 `skills.json`）
+- [ ] **[S1.2-T1~T3 · P1 待命]** 实现手动/神识托管双模移动、200怪对象池、150弹幕池(万剑归一)与三选一抽取器
+- [ ] **[S1.3-T1~T3 · P1 待命(调Codex)]** 实现 `WandCompiler.gd`（左结合/触发打包<=3/周天回绕）、随时时停拖拽储物袋 UI 与 `BaguaFurnace.gd` 二合一压缩

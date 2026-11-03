@@ -2,7 +2,7 @@
 agent_id: bmad-agent-analyst
 role_slot: "01 - 调研与分析 (Analyst)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "待命 (Ready)"
+task_status: "🔥 执行中：S1.1-T2 (wands.json & skills.json)"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-analyst.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-analyst.toml"
 invoke_cmd: "@Agent-01-Analyst (或 @analyst / @01)"
@@ -72,3 +72,8 @@ handoff_checklist:
   - "[ ] 合成倍率是否已严格限制在 [1.2, 1.8] 安全区间内、首包核心法术 JSON 体积是否 <= 50KB？"
   - "[ ] 产出的调研或配表摘要是否已通过 `python tools/im_sync_bridge.py --agent analyst --file ...` 完整同步至飞书群并通知下游 PM / Dev？"
 `
+
+## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
+- [ ] **[S1.1-T2 · P0 立即执行]** 编写 `res://data/wands.json`（单本命法器『青萍剑匣』6格主槽+4格储物袋）与 `res://data/skills.json`（23张四大原语符诏卡 + 6项三选一法器淬炼词条，总体积 <=50KB）
+- [ ] **[S1.2-T2 · P1 待命]** 编写 `res://data/monsters.json`（第1~10波洪荒妖兽与第5/10波夔牛妖王参数）
+- [ ] **[S1.4-T1 · P2 待命]** 编写 `res://data/events.json`（30~50条山海经奇遇分支库，联动扩槽与洗除乱序）

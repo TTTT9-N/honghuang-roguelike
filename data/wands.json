@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "schema": "02-CONTRACTS#WandContainer",
+  "default_wand_id": "wand_qingping_box",
+  "wands": [
+    {
+      "wand_id": "wand_qingping_box",
+      "name": "青萍剑匣",
+      "lore_desc": "上清通天教主随身剑匣，道心稳固（非乱序），按灵窍从左至右依次激发剑气与符诏，最宜演化精密触发连环阵。",
+      "is_shuffle": false,
+      "spells_per_cast": 1,
+      "capacity": 6,
+      "bag_capacity": 4,
+      "cast_delay": 0.15,
+      "recharge_time": 0.60,
+      "mana_max": 300.0,
+      "mana_charge_speed": 120.0,
+      "spread_deg": 0.0,
+      "always_cast_spell_id": "",
+      "initial_slots": [
+        "trigger_qingping_sword",
+        "multicast_triple",
+        "mod_thunder_chain",
+        "proj_samadhi_fire"
+      ],
+      "initial_bag_slots": [
+        "mod_giant_sword",
+        "proj_xuanyin_ice"
+      ]
+    },
+    {
+      "wand_id": "wand_zhuxian_chart",
+      "name": "诛仙阵图",
+      "lore_desc": "鸿钧赐下杀伐第一阵图，自带先天『穿透罡气』常驻道纹，每次御使可双发齐出，灵窍深达八格。",
+      "is_shuffle": false,
+      "spells_per_cast": 2,
+      "capacity": 8,
+      "bag_capacity": 4,
+      "cast_delay": 0.10,
+      "recharge_time": 0.45,
+      "mana_max": 500.0,
+      "mana_charge_speed": 180.0,
+      "spread_deg": 4.0,
+      "always_cast_spell_id": "mod_pierce_qi",
+      "initial_slots": [
+        "trigger_qingping_sword",
+        "mod_sword_orbit",
+        "proj_taiyi_gold_sword",
+        "proj_taiyi_gold_sword"
+      ],
+      "initial_bag_slots": [
+        "multicast_double",
+        "mod_blood_leech"
+      ]
+    },
+    {
+      "wand_id": "wand_chaos_bell",
+      "name": "混沌东皇钟",
+      "lore_desc": "太阳星伴生先天至宝，灵力浩瀚如海且周天回气极快，然钟鸣震荡导致『走火乱序』随机抽卡（可通过山海奇遇或道心澄明词条洗除乱序）。",
+      "is_shuffle": true,
+      "spells_per_cast": 3,
+      "capacity": 8,
+      "bag_capacity": 4,
+      "cast_delay": 0.05,
+      "recharge_time": 0.30,
+      "mana_max": 800.0,
+      "mana_charge_speed": 320.0,
+      "spread_deg": 12.0,
+      "always_cast_spell_id": "",
+      "initial_slots": [
+        "proj_heaven_thunder",
+        "proj_chaos_blackhole",
+        "proj_pangu_axe",
+        "proj_karma_lotus"
+      ],
+      "initial_bag_slots": [
+        "trigger_meteor_fall",
+        "multicast_hexa_burst"
+      ]
+    }
+  ]
+}

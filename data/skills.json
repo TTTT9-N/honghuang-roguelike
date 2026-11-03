@@ -1,0 +1,506 @@
+{
+  "version": "1.0.0",
+  "schema": "02-CONTRACTS#SpellPrimitivesAndWandUpgrades",
+  "color_palette": {
+    "TRIGGER": "#C084FC",
+    "MULTICAST": "#38BDF8",
+    "MODIFIER": "#4ADE80",
+    "PROJECTILE": "#F87171",
+    "WAND_UPGRADE": "#FBBF24"
+  },
+  "spells": [
+    {
+      "spell_id": "trigger_qingping_sword",
+      "name": "青萍引雷剑诀",
+      "lore_desc": "通天教主剑意所化，飞剑刺中妖躯瞬间，在命中点引爆其右侧挂载的完整子法术块。",
+      "spell_type": "TRIGGER",
+      "trigger_condition": "on_hit",
+      "rarity": "先天灵宝",
+      "element_tag": "thunder",
+      "mana_cost": 15.0,
+      "cast_delay_delta": 0.05,
+      "recharge_delta": 0.0,
+      "base_damage": 28.0,
+      "damage_mult": 1.25,
+      "speed": 550.0,
+      "draw_count": 1,
+      "color_hex": "#C084FC",
+      "modifiers": [
+        { "mod_id": "chain_lightning", "bounces": 2, "decay": 0.85 }
+      ]
+    },
+    {
+      "spell_id": "trigger_soul_chaser",
+      "name": "子母追魂印",
+      "lore_desc": "飞行0.6秒或命中妖兽时自动裂解，原地释放其右侧打包的子施法序列。",
+      "spell_type": "TRIGGER",
+      "trigger_condition": "on_timer_or_hit",
+      "rarity": "玄品仙诀",
+      "element_tag": "wind",
+      "mana_cost": 18.0,
+      "cast_delay_delta": 0.04,
+      "recharge_delta": 0.0,
+      "base_damage": 22.0,
+      "damage_mult": 1.20,
+      "speed": 420.0,
+      "draw_count": 1,
+      "color_hex": "#C084FC",
+      "modifiers": [
+        { "mod_id": "homing", "turn_rate": 4.5, "timer_sec": 0.6 }
+      ]
+    },
+    {
+      "spell_id": "trigger_meteor_fall",
+      "name": "陨星坠地诀",
+      "lore_desc": "召唤天外星辰轰击最近精英妖兽，砸落爆裂瞬间触发右侧挂载的法术群。",
+      "spell_type": "TRIGGER",
+      "trigger_condition": "on_hit",
+      "rarity": "先天灵宝",
+      "element_tag": "fire",
+      "mana_cost": 25.0,
+      "cast_delay_delta": 0.10,
+      "recharge_delta": 0.05,
+      "base_damage": 45.0,
+      "damage_mult": 1.35,
+      "speed": 480.0,
+      "draw_count": 1,
+      "color_hex": "#C084FC",
+      "modifiers": [
+        { "mod_id": "aoe_blast", "radius": 64.0 }
+      ]
+    },
+    {
+      "spell_id": "trigger_styx_blood",
+      "name": "血海冥河引",
+      "lore_desc": "冥河老祖血神子化形，斩杀或重创妖兽瞬间从尸身内引爆右侧挂载的法术块。",
+      "spell_type": "TRIGGER",
+      "trigger_condition": "on_hit",
+      "rarity": "先天至宝",
+      "element_tag": "blood",
+      "mana_cost": 20.0,
+      "cast_delay_delta": 0.02,
+      "recharge_delta": -0.05,
+      "base_damage": 32.0,
+      "damage_mult": 1.30,
+      "speed": 600.0,
+      "draw_count": 1,
+      "color_hex": "#C084FC",
+      "modifiers": [
+        { "mod_id": "blood_burst", "leech_ratio": 0.05 }
+      ]
+    },
+    {
+      "spell_id": "multicast_double",
+      "name": "两仪分神诀",
+      "lore_desc": "太极生两仪，同时向右侧抽取2张符诏并排齐射；若置于末槽则触发周天回绕（Wrapping）。",
+      "spell_type": "MULTICAST",
+      "rarity": "凡品灵诀",
+      "element_tag": "neutral",
+      "mana_cost": 5.0,
+      "cast_delay_delta": 0.0,
+      "recharge_delta": 0.0,
+      "base_damage": 0.0,
+      "damage_mult": 1.0,
+      "speed": 0.0,
+      "draw_count": 2,
+      "spread_deg": 8.0,
+      "color_hex": "#38BDF8",
+      "modifiers": []
+    },
+    {
+      "spell_id": "multicast_triple",
+      "name": "一气化三清",
+      "lore_desc": "太清道德天尊无上妙法，同时向右侧抽取3张符诏呈品字形齐射，支持末槽回绕。",
+      "spell_type": "MULTICAST",
+      "rarity": "先天灵宝",
+      "element_tag": "neutral",
+      "mana_cost": 12.0,
+      "cast_delay_delta": -0.02,
+      "recharge_delta": 0.0,
+      "base_damage": 0.0,
+      "damage_mult": 1.05,
+      "speed": 0.0,
+      "draw_count": 3,
+      "spread_deg": 15.0,
+      "color_hex": "#38BDF8",
+      "modifiers": []
+    },
+    {
+      "spell_id": "multicast_hexa_burst",
+      "name": "八荒六合阵",
+      "lore_desc": "以自身或触发命中点为阵眼，向周身6个方位同时抽取并宣泄右侧6道法术（不足自动回绕补齐）。",
+      "spell_type": "MULTICAST",
+      "rarity": "先天至宝",
+      "element_tag": "neutral",
+      "mana_cost": 22.0,
+      "cast_delay_delta": 0.05,
+      "recharge_delta": 0.05,
+      "base_damage": 0.0,
+      "damage_mult": 1.10,
+      "speed": 0.0,
+      "draw_count": 6,
+      "spread_deg": 360.0,
+      "color_hex": "#38BDF8",
+      "modifiers": []
+    },
+    {
+      "spell_id": "mod_thunder_chain",
+      "name": "紫霄雷链",
+      "lore_desc": "左结合修正符：赋予右侧整个施法块紫霄神雷属性，命中后在周围妖兽间额外弹射3次。",
+      "spell_type": "MODIFIER",
+      "rarity": "玄品仙诀",
+      "element_tag": "thunder",
+      "mana_cost": 10.0,
+      "cast_delay_delta": 0.02,
+      "recharge_delta": 0.0,
+      "base_damage": 8.0,
+      "damage_mult": 1.20,
+      "speed": 0.0,
+      "draw_count": 1,
+      "color_hex": "#4ADE80",
+      "modifiers": [
+        { "mod_id": "chain_lightning", "bounces": 3, "range": 180.0, "decay": 0.8 }
+      ]
+    },
+    {
+      "spell_id": "mod_poison_swamp",
+      "name": "九幽毒沼",
+      "lore_desc": "左结合修正符：使右侧投射物命中时在地面残留持续3秒的九幽腐骨毒阵，每秒腐蚀妖兽气血。",
+      "spell_type": "MODIFIER",
+      "rarity": "玄品仙诀",
+      "element_tag": "poison",
+      "mana_cost": 8.0,
+      "cast_delay_delta": 0.0,
+      "recharge_delta": 0.0,
+      "base_damage": 5.0,
+      "damage_mult": 1.15,
+      "speed": 0.0,
+      "draw_count": 1,
+      "color_hex": "#4ADE80",
+      "modifiers": [
+        { "mod_id": "poison_puddle", "duration": 3.0, "dps": 14.0, "radius": 48.0 }
+      ]
+    },
+    {
+      "spell_id": "mod_samadhi_trail",
+      "name": "三昧火尾",
+      "lore_desc": "左结合修正符：为右侧投射物附加赤红Line2D烈焰轨迹，擦碰剑轨的妖兽持续承受灼烧伤害。",
+      "spell_type": "MODIFIER",
+      "rarity": "凡品灵诀",
+      "element_tag": "fire",
+      "mana_cost": 6.0,
+      "cast_delay_delta": -0.01,
+      "recharge_delta": 0.0,
+      "base_damage": 6.0,
+      "damage_mult": 1.15,
+      "speed": 0.0,
+      "draw_count": 1,
+      "color_hex": "#4ADE80",
+      "modifiers": [
+        { "mod_id": "burn_trail", "burn_dps": 12.0, "duration": 2.5 }
+      ]
+    },
+    {
+      "spell_id": "mod_giant_sword",
+      "name": "巨剑道纹",
+      "lore_desc": "左结合修正符：法天象地之术，使右侧投射物体型放大50%、基础伤害倍率提升35%。",
+      "spell_type": "MODIFIER",
+      "rarity": "玄品仙诀",
+      "element_tag": "metal",
+      "mana_cost": 12.0,
+      "cast_delay_delta": 0.04,
+      "recharge_delta": 0.02,
+      "base_damage": 12.0,
+      "damage_mult": 1.35,
+      "speed": 0.0,
+      "draw_count": 1,
+      "color_hex": "#4ADE80",
+      "modifiers": [
+        { "mod_id": "scale_up", "scale_mult": 1.5, "knockback": 40.0 }
+      ]
+    },
+    {
+      "spell_id": "mod_pierce_qi",
+      "name": "穿透罡气",
+      "lore_desc": "左结合修正符：庚金破甲锋芒，使右侧投射物可连续洞穿4只洪荒妖兽而不销毁。",
+      "spell_type": "MODIFIER",
+      "rarity": "凡品灵诀",
+      "element_tag": "metal",
+      "mana_cost": 9.0,
+      "cast_delay_delta": 0.0,
+      "recharge_delta": 0.0,
+      "base_damage": 4.0,
+      "damage_mult": 1.10,
+      "speed": 0.0,
+      "draw_count": 1,
+      "color_hex": "#4ADE80",
+      "modifiers": [
+        { "mod_id": "pierce", "pierce_count": 4 }
+      ]
+    },
+    {
+      "spell_id": "mod_sword_orbit",
+      "name": "螺旋剑阵",
+      "lore_desc": "左结合修正符：改变右侧投射物弹道，使其环绕修仙者或触发中心作周天螺旋扩圈切割。",
+      "spell_type": "MODIFIER",
+      "rarity": "先天灵宝",
+      "element_tag": "wind",
+      "mana_cost": 11.0,
+      "cast_delay_delta": -0.02,
+      "recharge_delta": 0.0,
+      "base_damage": 6.0,
+      "damage_mult": 1.20,
+      "speed": 0.0,
+      "draw_count": 1,
+      "color_hex": "#4ADE80",
+      "modifiers": [
+        { "mod_id": "spiral_orbit", "angular_speed": 6.28, "expand_rate": 85.0 }
+      ]
+    },
+    {
+      "spell_id": "mod_blood_leech",
+      "name": "回春吸血",
+      "lore_desc": "左结合修正符：赋予右侧施法块造化生机，造成暴击或击杀妖兽时按比例恢复修仙者气血。",
+      "spell_type": "MODIFIER",
+      "rarity": "玄品仙诀",
+      "element_tag": "blood",
+      "mana_cost": 14.0,
+      "cast_delay_delta": 0.02,
+      "recharge_delta": 0.0,
+      "base_damage": 0.0,
+      "damage_mult": 1.10,
+      "speed": 0.0,
+      "draw_count": 1,
+      "color_hex": "#4ADE80",
+      "modifiers": [
+        { "mod_id": "life_steal", "heal_on_kill": 2.0 }
+      ]
+    },
+    {
+      "spell_id": "mod_rapid_seal",
+      "name": "极速掐诀",
+      "lore_desc": "左结合修正符：大幅缩减本次施法延迟（-0.08s）与周天回气冷却（-0.12s），化剑匣为暴雨连弩。",
+      "spell_type": "MODIFIER",
+      "rarity": "先天灵宝",
+      "element_tag": "wind",
+      "mana_cost": 4.0,
+      "cast_delay_delta": -0.08,
+      "recharge_delta": -0.12,
+      "base_damage": 0.0,
+      "damage_mult": 1.05,
+      "speed": 0.0,
+      "draw_count": 1,
+      "color_hex": "#4ADE80",
+      "modifiers": [
+        { "mod_id": "speed_boost", "projectile_speed_mult": 1.35 }
+      ]
+    },
+    {
+      "spell_id": "proj_taiyi_gold_sword",
+      "name": "太乙庚金剑",
+      "lore_desc": "昆仑玉虚宫正统剑气，飞行极快、灵力消耗低廉，最宜配合多重符与极速掐诀形成万剑齐发。",
+      "spell_type": "PROJECTILE",
+      "rarity": "凡品灵诀",
+      "element_tag": "metal",
+      "mana_cost": 6.0,
+      "cast_delay_delta": -0.02,
+      "recharge_delta": 0.0,
+      "base_damage": 24.0,
+      "damage_mult": 1.0,
+      "speed": 680.0,
+      "draw_count": 0,
+      "color_hex": "#F87171",
+      "modifiers": []
+    },
+    {
+      "spell_id": "proj_samadhi_fire",
+      "name": "三昧真火弹",
+      "lore_desc": "红孩儿与太上老君丹炉同源真火，命中妖兽发生小范围爆燃并附加灼烧。",
+      "spell_type": "PROJECTILE",
+      "rarity": "凡品灵诀",
+      "element_tag": "fire",
+      "mana_cost": 10.0,
+      "cast_delay_delta": 0.02,
+      "recharge_delta": 0.0,
+      "base_damage": 34.0,
+      "damage_mult": 1.15,
+      "speed": 480.0,
+      "draw_count": 0,
+      "color_hex": "#F87171",
+      "modifiers": [
+        { "mod_id": "aoe_blast", "radius": 40.0 }
+      ]
+    },
+    {
+      "spell_id": "proj_xuanyin_ice",
+      "name": "玄冥冰魄针",
+      "lore_desc": "祖巫玄冥寒气凝结之冰锥，自带1次穿透并使受击妖兽移速降低40%。",
+      "spell_type": "PROJECTILE",
+      "rarity": "凡品灵诀",
+      "element_tag": "ice",
+      "mana_cost": 8.0,
+      "cast_delay_delta": 0.0,
+      "recharge_delta": 0.0,
+      "base_damage": 26.0,
+      "damage_mult": 1.05,
+      "speed": 580.0,
+      "draw_count": 0,
+      "color_hex": "#F87171",
+      "modifiers": [
+        { "mod_id": "chill_slow", "slow_ratio": 0.4, "duration": 2.0 },
+        { "mod_id": "pierce", "pierce_count": 1 }
+      ]
+    },
+    {
+      "spell_id": "proj_heaven_thunder",
+      "name": "九天落雷符",
+      "lore_desc": "玉清神雷化符，在目标坐标降下瞬发狂雷，对麻痹或潮湿妖兽暴击率翻倍。",
+      "spell_type": "PROJECTILE",
+      "rarity": "玄品仙诀",
+      "element_tag": "thunder",
+      "mana_cost": 16.0,
+      "cast_delay_delta": 0.05,
+      "recharge_delta": 0.02,
+      "base_damage": 48.0,
+      "damage_mult": 1.25,
+      "speed": 850.0,
+      "draw_count": 0,
+      "color_hex": "#F87171",
+      "modifiers": [
+        { "mod_id": "crit_boost", "crit_bonus": 0.25 }
+      ]
+    },
+    {
+      "spell_id": "proj_chaos_blackhole",
+      "name": "混沌黑洞球",
+      "lore_desc": "缓慢推进的混沌引力奇点，将沿途160px内的洪荒妖兽强行拖拽聚拢并持续绞杀。",
+      "spell_type": "PROJECTILE",
+      "rarity": "先天灵宝",
+      "element_tag": "chaos",
+      "mana_cost": 35.0,
+      "cast_delay_delta": 0.12,
+      "recharge_delta": 0.10,
+      "base_damage": 18.0,
+      "damage_mult": 1.30,
+      "speed": 180.0,
+      "draw_count": 0,
+      "color_hex": "#F87171",
+      "modifiers": [
+        { "mod_id": "gravity_pull", "pull_radius": 160.0, "duration": 2.5 }
+      ]
+    },
+    {
+      "spell_id": "proj_qiankun_brick",
+      "name": "乾坤金砖",
+      "lore_desc": "哪吒师承太乙真人之重宝，势大力沉，命中妖兽后产生强力击退并向斜前方弹跳2次。",
+      "spell_type": "PROJECTILE",
+      "rarity": "玄品仙诀",
+      "element_tag": "metal",
+      "mana_cost": 14.0,
+      "cast_delay_delta": 0.04,
+      "recharge_delta": 0.0,
+      "base_damage": 42.0,
+      "damage_mult": 1.20,
+      "speed": 440.0,
+      "draw_count": 0,
+      "color_hex": "#F87171",
+      "modifiers": [
+        { "mod_id": "ricochet", "bounces": 2, "knockback": 80.0 }
+      ]
+    },
+    {
+      "spell_id": "proj_karma_lotus",
+      "name": "业火红莲",
+      "lore_desc": "十二品业火红莲瓣影，在落点绽放旋转火莲，最宜挂载于『青萍引雷剑诀』之后实现贴脸秒杀。",
+      "spell_type": "PROJECTILE",
+      "rarity": "先天灵宝",
+      "element_tag": "fire",
+      "mana_cost": 24.0,
+      "cast_delay_delta": 0.06,
+      "recharge_delta": 0.04,
+      "base_damage": 56.0,
+      "damage_mult": 1.40,
+      "speed": 360.0,
+      "draw_count": 0,
+      "color_hex": "#F87171",
+      "modifiers": [
+        { "mod_id": "aoe_blast", "radius": 72.0 }
+      ]
+    },
+    {
+      "spell_id": "proj_pangu_axe",
+      "name": "盘古斧影",
+      "lore_desc": "开天辟地残存的一缕圣威，巨型弧光横扫千军，无限穿透沿途一切妖魔。",
+      "spell_type": "PROJECTILE",
+      "rarity": "先天至宝",
+      "element_tag": "chaos",
+      "mana_cost": 45.0,
+      "cast_delay_delta": 0.15,
+      "recharge_delta": 0.15,
+      "base_damage": 88.0,
+      "damage_mult": 1.60,
+      "speed": 500.0,
+      "draw_count": 0,
+      "color_hex": "#F87171",
+      "modifiers": [
+        { "mod_id": "pierce", "pierce_count": 99 }
+      ]
+    }
+  ],
+  "wand_upgrades": [
+    {
+      "upgrade_id": "up_wand_capacity_plus",
+      "name": "法器淬炼：开窍扩槽",
+      "desc": "以先天庚金之气冲开本命法器禁制，主战法器灵窍槽位上限 +1（最高可扩至 10 格）。",
+      "rarity": "先天灵宝",
+      "stat_key": "capacity",
+      "delta_val": 1.0,
+      "color_hex": "#FBBF24"
+    },
+    {
+      "upgrade_id": "up_wand_unshuffle",
+      "name": "法器淬炼：道心澄明",
+      "desc": "镇压法器躁动器灵，将『走火乱序』法器永久洗炼为『道心稳固（非乱序顺序编译）』，若已非乱序则回灵速度 +25%。",
+      "rarity": "先天至宝",
+      "stat_key": "is_shuffle",
+      "delta_val": 0.0,
+      "color_hex": "#FBBF24"
+    },
+    {
+      "upgrade_id": "up_wand_cast_delay",
+      "name": "法器淬炼：神速掐诀",
+      "desc": "本命法器掐诀施法间隔缩短 20%，弹幕倾泻更为密集。",
+      "rarity": "玄品仙诀",
+      "stat_key": "cast_delay_mult",
+      "delta_val": -0.20,
+      "color_hex": "#FBBF24"
+    },
+    {
+      "upgrade_id": "up_wand_recharge",
+      "name": "法器淬炼：周天吐纳",
+      "desc": "本命法器整轮周天回气冷却缩短 20%（最低锁死 0.20 秒）。",
+      "rarity": "玄品仙诀",
+      "stat_key": "recharge_mult",
+      "delta_val": -0.20,
+      "color_hex": "#FBBF24"
+    },
+    {
+      "upgrade_id": "up_wand_mana_max",
+      "name": "法器淬炼：紫府扩容",
+      "desc": "本命法器最大灵力池上限 +120 点，支撑更长的高阶触发符链条。",
+      "rarity": "凡品灵诀",
+      "stat_key": "mana_max",
+      "delta_val": 120.0,
+      "color_hex": "#FBBF24"
+    },
+    {
+      "upgrade_id": "up_wand_mana_regen",
+      "name": "法器淬炼：先天涌泉",
+      "desc": "本命法器每秒灵力恢复速度提升 +45 点/秒，告别灵力枯竭卡壳。",
+      "rarity": "玄品仙诀",
+      "stat_key": "mana_charge_speed",
+      "delta_val": 45.0,
+      "color_hex": "#FBBF24"
+    }
+  ]
+}

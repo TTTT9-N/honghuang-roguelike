@@ -5,7 +5,7 @@
         "id": 1,
         "title": "S1.0-洪荒视觉风格与大创申报准备",
         "description": "确立 1280x720 横屏 HUD 与本命法器槽位栏视觉规范、Noita 四类法术原语边框色卡，整合 CC0 免商像素素材并完成高校大创申报材料准备。",
-        "status": "pending",
+        "status": "review",
         "dependencies": [],
         "priority": "high",
         "details": "对应左屏卡片：[[S1.0-洪荒视觉风格与大创申报准备]] | 路由轨道：B轨 (#免QA) | 负责角色：队友 (01-Analyst + 04-UX) | 推荐模型：Gemini (复杂度 3/10)。\n1. 制定 1280x720 横屏安全区（避开右上角微信胶囊按钮 100px*40px）；\n2. 定义 TRIGGER(紫金 #C084FC)、MULTICAST(青蓝 #38BDF8)、MODIFIER(翠绿 #4ADE80)、PROJECTILE(赤红 #F87171) 四类原语边框；\n3. 从 05-DEV-RESOURCES 导入 CC0 像素角色、妖兽与法术弹道序列帧；\n4. 整理高校大创计划立项申报书初稿。",
@@ -43,7 +43,7 @@
         "id": 2,
         "title": "S1.1-全局信号总线与数据加载器",
         "description": "实装 Godot 4.7 全局信号总线 EventBus.gd、只读数据加载器 DataManager.gd，以及首批本命法器表 wands.json 与 Noita 四大法术原语表 skills.json。",
-        "status": "pending",
+        "status": "review",
         "dependencies": [],
         "priority": "high",
         "details": "对应左屏卡片：[[S1.1-全局信号总线与数据加载器]] | 路由轨道：A轨 (#需QA) | 负责角色：总制作人 (05-Dev) + 队友 (01-Analyst) | 推荐模型：Gemini 负责配表与加载器，Codex 审查信号契约 (复杂度 5/10)。\n严格遵循 vault/02-CONTRACTS.md 定义全部全局信号，使用 Godot 4.7 显式静态类型，单文件 <= 200 行。",
@@ -209,7 +209,7 @@
     ],
     "metadata": {
       "created": "2026-11-03T00:55:00.000Z",
-      "updated": "2026-11-03T15:20:49.390352+00:00",
+      "updated": "2026-11-03T17:47:56.987555+00:00",
       "description": "《像素修仙：洪荒肉鸽》第一阶段 MVP 任务库（与左屏 Obsidian vault/00-KANBAN.md 及 vault/stories/S1.0~S1.4 实时双向映射）"
     }
   }

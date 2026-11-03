@@ -1,0 +1,138 @@
+{
+  "version": "1.0.0",
+  "schema": "02-CONTRACTS#AudioManifest",
+  "author": "08-Audio (音乐音效总管)",
+  "budget_limit_kb": 350,
+  "global_rules": {
+    "default_max_polyphony": 3,
+    "min_trigger_cooldown_ms": 45,
+    "exp_combo_pitch_step": 0.04,
+    "exp_combo_reset_sec": 1.2,
+    "exp_combo_pitch_max": 1.85
+  },
+  "bgm": {
+    "intro_loop": {
+      "bgm_id": "bgm_buzhoushan_intro_15s",
+      "name": "不周山遗址·战意引子 (15s无缝Loop)",
+      "res_path": "res://assets/audio/bgm/bgm_buzhoushan_intro_15s.wav",
+      "duration_sec": 15.0,
+      "loop": true,
+      "volume_db": -6.0,
+      "oss_full_stream_key": "audio/bgm_buzhoushan_full.ogg",
+      "desc": "首包内置15秒国风五声调式Chiptune高潮引子，进局0延迟播放；后台静默从阿里云深圳OSS流式拉取完整曲。"
+    }
+  },
+  "sfx": [
+    {
+      "sfx_id": "sfx_sword_cast",
+      "name": "青萍剑鸣 (基础飞剑/投射物发射)",
+      "res_path": "res://assets/audio/sfx/sfx_sword_cast.wav",
+      "max_polyphony": 3,
+      "cooldown_ms": 45,
+      "pitch_base": 1.0,
+      "pitch_random_range": [0.94, 1.06],
+      "pitch_multicast_small": 1.28,
+      "pitch_giant_sword": 0.72
+    },
+    {
+      "sfx_id": "sfx_thunder_chain",
+      "name": "紫霄神雷 (雷链弹射/命中触发)",
+      "res_path": "res://assets/audio/sfx/sfx_thunder_chain.wav",
+      "max_polyphony": 3,
+      "cooldown_ms": 50,
+      "pitch_base": 1.0,
+      "pitch_random_range": [0.90, 1.12]
+    },
+    {
+      "sfx_id": "sfx_samadhi_fire",
+      "name": "三昧真火 (火球爆燃/业火红莲)",
+      "res_path": "res://assets/audio/sfx/sfx_samadhi_fire.wav",
+      "max_polyphony": 3,
+      "cooldown_ms": 50,
+      "pitch_base": 1.0,
+      "pitch_random_range": [0.92, 1.08]
+    },
+    {
+      "sfx_id": "sfx_ice_pierce",
+      "name": "玄冥冰魄 (冰针穿透/冻结)",
+      "res_path": "res://assets/audio/sfx/sfx_ice_pierce.wav",
+      "max_polyphony": 3,
+      "cooldown_ms": 45,
+      "pitch_base": 1.15,
+      "pitch_random_range": [1.08, 1.22]
+    },
+    {
+      "sfx_id": "sfx_enemy_hit",
+      "name": "妖兽受击 (高频打击反馈)",
+      "res_path": "res://assets/audio/sfx/sfx_enemy_hit.wav",
+      "max_polyphony": 3,
+      "cooldown_ms": 45,
+      "pitch_base": 1.0,
+      "pitch_random_range": [0.88, 1.15]
+    },
+    {
+      "sfx_id": "sfx_enemy_die",
+      "name": "妖躯溃散 (击杀爆灵气珠)",
+      "res_path": "res://assets/audio/sfx/sfx_enemy_die.wav",
+      "max_polyphony": 3,
+      "cooldown_ms": 55,
+      "pitch_base": 1.0,
+      "pitch_random_range": [0.92, 1.10]
+    },
+    {
+      "sfx_id": "sfx_exp_pickup",
+      "name": "灵气入体 (连拾半音阶Pitch上扬)",
+      "res_path": "res://assets/audio/sfx/sfx_exp_pickup.wav",
+      "max_polyphony": 3,
+      "cooldown_ms": 30,
+      "pitch_base": 0.90,
+      "pitch_step_per_combo": 0.04,
+      "pitch_max": 1.85
+    },
+    {
+      "sfx_id": "sfx_level_up",
+      "name": "天道赐法 (升级弹出三选一)",
+      "res_path": "res://assets/audio/sfx/sfx_level_up.wav",
+      "max_polyphony": 1,
+      "cooldown_ms": 200,
+      "pitch_base": 1.0,
+      "pitch_random_range": [1.0, 1.0]
+    },
+    {
+      "sfx_id": "sfx_slot_drag_snap",
+      "name": "灵窍吸附 (随时时停拖拽槽位入格)",
+      "res_path": "res://assets/audio/sfx/sfx_slot_drag_snap.wav",
+      "max_polyphony": 2,
+      "cooldown_ms": 40,
+      "pitch_base": 1.05,
+      "pitch_random_range": [1.0, 1.10]
+    },
+    {
+      "sfx_id": "sfx_bagua_fuse",
+      "name": "乾坤开炉 (八卦炉二合一熔炼成丹)",
+      "res_path": "res://assets/audio/sfx/sfx_bagua_fuse.wav",
+      "max_polyphony": 1,
+      "cooldown_ms": 300,
+      "pitch_base": 1.0,
+      "pitch_random_range": [0.98, 1.02]
+    },
+    {
+      "sfx_id": "sfx_wand_wrap",
+      "name": "周天回绕 (末槽触发Noita式Wrapping回抽)",
+      "res_path": "res://assets/audio/sfx/sfx_wand_wrap.wav",
+      "max_polyphony": 2,
+      "cooldown_ms": 80,
+      "pitch_base": 1.12,
+      "pitch_random_range": [1.08, 1.16]
+    },
+    {
+      "sfx_id": "sfx_boss_warning",
+      "name": "大妖降临 (第5/10波妖神夔牛预警)",
+      "res_path": "res://assets/audio/sfx/sfx_boss_warning.wav",
+      "max_polyphony": 1,
+      "cooldown_ms": 500,
+      "pitch_base": 0.85,
+      "pitch_random_range": [0.85, 0.85]
+    }
+  ]
+}

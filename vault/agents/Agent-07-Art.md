@@ -2,7 +2,7 @@
 agent_id: bmad-agent-art
 role_slot: "07 - 视觉美术 (Art)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "待命 (Ready)"
+task_status: "🔥 执行中：S1.0-T2 (250KB母图集与四类原语色卡)"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-art.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-art.toml"
 invoke_cmd: "@Agent-07-Art (或 @art / @07)"
@@ -70,3 +70,7 @@ handoff_checklist:
   - "[ ] `res://assets/sprites/` 首包总体积是否严格控制在 250KB 预算内？"
   - "[ ] 生成的 `.tres` / `.png` 资源路径是否已准确同步给 Analyst（写入 JSON 配表）与 Dev，并通过 Art-美术 飞书 Bot 播报？"
 `
+- [x] **[飞书群直派任务 2026-11-04 00:21]** https://blog.csdn.net/sinat_34165087/article/details/73017821 @柳润先生
+
+## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
+- [ ] **[S1.0-T2 · P0 立即执行]** 整合 256×256 灰度像素母图集（<=250KB，Nearest采样）、四类原语边框色卡（紫金/青蓝/翠绿/赤红）及双色流光染色 `.gdshader` 规范

@@ -2,7 +2,7 @@
 agent_id: bmad-agent-pm
 role_slot: "02 - 产品与策划 (PM)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "待命 (Ready)"
+task_status: "🔥 统筹中：S1.0 & S1.1 首波双线推进"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-pm.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-pm.toml"
 invoke_cmd: "@Agent-02-PM (或 @pm / @02)"
@@ -72,3 +72,7 @@ handoff_checklist:
   - "[ ] 卡片的验收标准（AC）是否全部为可被 QA 独立检验的客观状态（而非模糊描述）？"
   - "[ ] 是否已运行 `python tools/tm_obsidian_sync.py` 保持左屏 00-KANBAN.md、.taskmaster/tasks.json 与飞书 PM-产品策划 Bot 三端同步？"
 `
+
+## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
+- [x] **[07-GAMEPLAY-DESIGN]** 与总制作人对齐三大核心定案并拆解 S1.0~S1.4 共 12 项原子子任务分发全员
+- [ ] **[看板监控]** 跟踪 Wave 1（S1.0 视听交互 & S1.1 数据信号基座）流转与 A/B 轨验收

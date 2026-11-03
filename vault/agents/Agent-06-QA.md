@@ -2,7 +2,7 @@
 agent_id: bmad-agent-qa
 role_slot: "06 - 质量测试保证 (QA)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "待命 (Ready)"
+task_status: "🛡️ 门禁值守中：等待 S1.1 提测 & 准备 S1.4-T3 回归脚本"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-qa.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-qa.toml"
 invoke_cmd: "@Agent-06-QA (或 @qa / @06)"
@@ -69,3 +69,7 @@ handoff_checklist:
   - "[ ] 是否已运行 `python tools/tm_obsidian_sync.py` 将卡片状态准确流转至『🧪 待验收』（Pass）或打回『🔥 进行中』（Reject）？"
   - "[ ] 是否已通过 `python tools/im_sync_bridge.py --agent qa --event pass|reject ...` 向飞书群发送完整质检报告卡片？"
 `
+
+## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
+- [ ] **[S1.1-T3 门禁]** 对 S1.1 执行 Godot 4.7.2 无头编译、契约信号对齐与 23 原语 JSON Schema 核验
+- [ ] **[S1.4-T3 · P2]** 编写 `res://tests/RegressionRunner.gd` 自动化回归断言脚本

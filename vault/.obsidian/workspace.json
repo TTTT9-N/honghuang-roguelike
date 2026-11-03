@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "agents/Agent-02-PM.md",
+                "file": "agents/Agent-08-Audio.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Agent-02-PM"
+              "title": "Agent-08-Audio"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "agents/Agent-02-PM.md",
+                "file": "agents/Agent-08-Audio.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Agent-02-PM 的反向链接列表"
+              "title": "Agent-08-Audio 的反向链接列表"
             }
           },
           {
@@ -113,12 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "agents/Agent-02-PM.md",
+                "file": "agents/Agent-08-Audio.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Agent-02-PM 的出链列表"
+              "title": "Agent-08-Audio 的出链列表"
             }
           },
           {
@@ -156,13 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "agents/Agent-02-PM.md",
+                "file": "agents/Agent-08-Audio.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Agent-02-PM 的大纲"
+              "title": "Agent-08-Audio 的大纲"
             }
           }
         ]
@@ -186,32 +186,32 @@
   },
   "active": "27972861743d3f42",
   "lastOpenFiles": [
-    "logs/FEISHU-RESEARCH-LOG.md",
-    "agents/Agent-08-Audio.md",
     "agents/Agent-06-QA.md",
-    "logs/ROUNDTABLE-LOG.md",
-    "logs/DAILY-LOG.md",
-    "stories/S1.2-横屏幸存者清屏与自动索敌战斗.md",
-    "agents/Agent-07-Art.md",
-    "agents/Agent-05-Dev.md",
-    "agents/Agent-01-Analyst.md",
-    "00-KANBAN.md",
-    "06-COMPETITOR-ANALYSIS.md",
-    "agents/Agent-03-Architect.md",
-    "agents/Agent-02-PM.md",
-    "00-DASHBOARD.md",
-    "stories/S1.1-全局信号总线与数据加载器.md",
-    "stories/S1.0-洪荒视觉风格与大创申报准备.md",
-    "05-DEV-RESOURCES.md",
-    "stories/S1.3-八卦乾坤炉功法合成系统.md",
-    "stories/S1.4-洪荒山海舆图AI动态奇遇.md",
-    "02-CONTRACTS.md",
     "agents/Agent-04-UX.md",
+    "logs/DAILY-LOG.md",
+    "00-KANBAN.md",
     "01-ARCHITECTURE.md",
-    "agents/Agent-07-Art-Audio.md",
+    "logs/_codex_last_qa_S1.1.md",
+    "logs/TERMINAL-AGENT-USAGE.md",
+    "00-DASHBOARD.md",
+    "agents/Agent-05-Dev.md",
+    "agents/Agent-08-Audio.md",
+    "agents/Agent-01-Analyst.md",
+    "agents/Agent-03-Architect.md",
+    "05-DEV-RESOURCES.md",
+    "06-COMPETITOR-ANALYSIS.md",
     "04-TEAM-ROLES.md",
     "03-PROJECT-CONTEXT.md",
-    "agents",
-    "stories/S1.2-竖屏肉鸽移动与自动索敌战斗.md"
+    "02-CONTRACTS.md",
+    "logs/FEISHU-RESEARCH-LOG.md",
+    "07-GAMEPLAY-DESIGN.md",
+    "logs/FEISHU-TASK-INBOX.md",
+    "logs/ROUNDTABLE-LOG.md",
+    "agents/Agent-02-PM.md",
+    "stories/S1.2-横屏幸存者清屏与自动索敌战斗.md",
+    "agents/Agent-07-Art.md",
+    "stories/S1.1-全局信号总线与数据加载器.md",
+    "stories/S1.0-洪荒视觉风格与大创申报准备.md",
+    "agents"
   ]
 }

@@ -2,7 +2,7 @@
 agent_id: bmad-agent-ux-designer
 role_slot: "04 - 交互与UI设计 (UX/UI)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "待命 (Ready)"
+task_status: "🔥 执行中：S1.0-T1 (1280x720横屏HUD与储物袋拖拽规范)"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-ux.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-ux-designer.toml"
 invoke_cmd: "@Agent-04-UX (或 @ux / @04)"
@@ -67,3 +67,8 @@ handoff_checklist:
   - "[ ] 四类法术原语边框色卡（TRIGGER紫金 #C084FC / MULTICAST青蓝 #38BDF8 / MODIFIER翠绿 #4ADE80 / PROJECTILE赤红 #F87171）是否已明确标注供 Art 与 Dev 直接复用？"
   - "[ ] 产出文档是否已按 B轨(#免QA) 移交『🧪 待验收』并通过 UX/UI-交互 飞书 Bot 全文播报？"
 `
+- [x] **[飞书群直派任务 2026-11-04 00:09]** /UI-交互 你还能干什么
+
+## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
+- [ ] **[S1.0-T1 · P0 立即执行]** 制定 1280×720 横屏 HUD 坐标图（顶部单本命法器 6~8 格槽位 + 4 格备用储物袋随时时停拖拽交互 + 左下虚拟摇杆与神识托管开关 + 右上微信胶囊避让与灵光护目50%开关）
+- [ ] **[S1.3-T2 · P1 待命]** 协同 Dev 实装 `WandSlotBarUI.gd` 拖拽磁吸与触发包裹连线高亮

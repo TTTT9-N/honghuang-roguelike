@@ -2,7 +2,7 @@
 agent_id: bmad-agent-architect
 role_slot: "03 - 系统架构 (Architect)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "待命 (Ready)"
+task_status: "✅ S1.1-T1 契约已锁定 | 护航 S1.1~S1.4"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-architect.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-architect.toml"
 invoke_cmd: "@Agent-03-Architect (或 @architect / @03)"
@@ -69,3 +69,7 @@ handoff_checklist:
   - "[ ] 涉及的 JSON 表结构是否已与 Analyst 对齐、涉及的节点层级是否已与 UX/UI 及 Dev 对齐（无下游断链风险）？"
   - "[ ] 架构方案是否 100% 满足微信小游戏 gl_compatibility、首包 <4MB 与同屏 150 弹幕/200 妖兽 60FPS 预算，并通过 Architect-架构 飞书 Bot 同步？"
 `
+
+## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
+- [x] **[S1.1-T1 · P0]** 在 `vault/02-CONTRACTS.md` 锁定 `wand_edit_mode_toggled`、`wand_slots_updated(wand_id, active_slot_ids, bag_slot_ids)`、`wand_stat_upgraded`、`auto_pilot_toggled` 信号契约
+- [ ] **[架构护航]** 监督 S1.1~S1.4 严格遵守单文件 <=200 行与零跨场景硬编码引用
