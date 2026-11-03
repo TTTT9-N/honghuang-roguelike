@@ -92,3 +92,15 @@ flowchart LR
 2. **新成员加入（按 Agent 容器分封移交）**：
    - **新加入美术伙伴（成员 C）**：队友将 **`🎨 04-UX`** 及 `res://assets/` 目录移交给成员 C，自己专注 `📊 01-Analyst` 搞数值与剧情；
    - **新加入程序伙伴（成员 D）**：您将 **`💻 05-Dev`** 的日常写码执行权移交给成员 D，**您本人仅保留 `📋 02-PM`（事前发牌）、`🏗️ 03-Architect`（定契约）与 `🧪 待验收`（事后终审）**，释放 80% 精力安心备考专升本！
+
+---
+
+## 五、 队友与总制作人每日 Git 主分支 (`main`) 同步 SOP
+
+- **GitHub 远程仓库**：`https://github.com/TTTT9-N/honghuang-roguelike.git`（统一工作于 `main` 主分支）
+- **1. 每天开工第 1 步（拉取对方最新进度）**：
+  - 在 WorkBuddy 中直接说：**`拉取最新主分支`**（或终端运行：`python tools/git_daily_sync.py --pull`）
+- **2. 每天收工最后 1 步（上传今日工作至 `main` 主分支并通知飞书群）**：
+  - 在 WorkBuddy 中直接说：**`今天收工了，帮我上传到主分支`**
+  - 或在终端运行：`python tools/git_daily_sync.py --author "联合制作人(队友)" --agent analyst --summary "完成今日配表与美术资产" --next "请总制作人拉取联调"`
+

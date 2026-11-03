@@ -29,6 +29,12 @@
        1) 完成后**直接跳过 `🛡️ QA测试` 板块**，将卡片从 `🔥 进行中` 直接移至 **`## 🧪 待验收 (Human Review)`**（YAML `status: review`），并调用 `im_sync_bridge.py --event review` 提请总制作人直接审阅。
    - **人工最终验收**：处于 `🧪 待验收` 列的卡片，仅在总制作人（人工）确认通过或手动拖拽后，方才移入 `## ✅ 已完成 (Done)`。
    - **Task-Master ⇄ 左屏 Obsidian 双向同步锁**：每次任务状态变更时，可运行 `python tools/tm_obsidian_sync.py --set-status <S1.x> <backlog|in-progress|qa|review|done> --notify-agent <agent>`（或 `--to-obsidian` / `--to-tm`），确保 `.taskmaster/tasks/tasks.json`、左屏 `vault/00-KANBAN.md` 与飞书群 8 大独立 Bot 永远 100% 同步！
+4. **双人每日 Git 主分支 (`origin/main`) 零门槛同步协议 (Daily Git Sync Hook)**：
+   - **远程仓库地址**：`https://github.com/TTTT9-N/honghuang-roguelike.git`（主分支：`main`）。
+   - **晨间开工自动拉取**：当总制作人或队友说出 **`拉取最新 / 同步远程 / 开工`** 时，自动运行 `python tools/git_daily_sync.py --pull`（底层执行 `git pull --rebase origin main` 并刷新左屏 Obsidian 看板）。
+   - **每日收工一键上传主分支**：当队友或总制作人完成当日工作说出 **`收工上传 / 上传到主分支 / 推送Git`** 时，AI 自动调用：
+     `python tools/git_daily_sync.py --author "<总制作人|联合制作人(队友)>" --agent <负责角色> --summary "<今日产出摘要>" --next "<明日交接建议>"`
+     自动完成：**同步左屏看板状态 → 写入 `vault/logs/DAILY-LOG.md` → `git add -A & git commit` → `git pull --rebase origin main`（防分叉合并） → `git push origin main` → 自动触发飞书群 Bot 发送《📦 每日成果已上传至主分支》卡片通知对方**！
 
 ## 3. WorkBuddy `@` 角色唤醒与多 Agent 协同协议 (@-Command Routing)
 由于在 WorkBuddy 输入框中统一使用 **`@` 指令**（而非 `/` 斜杠命令），当用户在对话中通过 `@` 引用角色档案文件（如 `@Agent-01-Analyst.md`）或直接输入 `@角色代号` 时，必须立即按以下映射切换身份或派生对应子 Agent，并联动对应的飞书独立 Bot：
