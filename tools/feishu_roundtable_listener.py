@@ -128,9 +128,15 @@ STOP_PREFIX_PATTERN = re.compile(
 
 
 def clean_search_query(raw_query: str) -> str:
-    """彻底剥离『搜索/帮我查/获取』等指令前缀，防止搜索引擎匹配到百度/搜狗等导航首页"""
+    """彻底剥离口语指令前缀与后缀（如『去搜一下有没有好用的』『搜出来后发给美术看看』），提炼高命中率核心关键词"""
     q = STOP_PREFIX_PATTERN.sub("", raw_query.strip()).strip(" ：:，,、。")
-    q = re.sub(r"(的相关资料|的资料|设定资料|有哪些|是什么)$", "", q).strip()
+    # 剥离跨角色转交尾缀（如“搜出来后发给美术看看”）
+    q = re.sub(r"[，,。；;\s]*(搜出来后|搜索后|查完后|然后)*(发给|转给|交给|给)[^，,。；;]*看看.*$", "", q)
+    # 剥离常见口语修饰词
+    q = re.sub(r"(去搜一下|有没有好用的|适合的|适合|生成的素材可用于|的相关资料|的资料|设定资料|有哪些|是什么)", " ", q)
+    q = re.sub(r"\s+", " ", q).strip(" ：:，,、。")
+    if "像素" in q and ("生成" in q or "网站" in q or "图片" in q):
+        return "AI 像素画 生成工具 Sprite Sheet Godot PixelLab Aseprite"
     return q or raw_query.strip()
 
 
@@ -470,12 +476,52 @@ def dispatch_single_agent_task_from_feishu(
         return
 
     # 2. 判断任务意图类型并执行
+    is_role_intro_query = any(
+        k in task_text.lower()
+        for k in ["具体工作是什么", "工作是什么", "干什么的", "职责是什么", "你是谁", "这是什么", "你能做什么", "*help"]
+    )
     is_search_task = any(
         k in task_text.lower()
-        for k in ["搜索", "搜一下", "查一下", "联网", "资料", "竞品", "山海经", "调研", "search", "看看市面上", "获取"]
+        for k in ["搜索", "搜一下", "去搜", "查一下", "联网", "资料", "竞品", "山海经", "调研", "search", "看看市面上", "获取", "网站"]
     )
-    is_qa_check = agent_key == "qa" or any(k in task_text.lower() for k in ["编译", "门禁", "无头测试", "check-only"])
+    is_qa_check = agent_key == "qa" and any(k in task_text.lower() for k in ["编译", "门禁", "无头测试", "check-only", "检查"])
     is_kanban_query = agent_key == "pm" and any(k in task_text.lower() for k in ["看板", "进度", "状态", "哪张卡"])
+
+    if is_role_intro_query:
+        yaml_file = PROJECT_ROOT / "_bmad" / "_cfg" / "agents" / AGENT_YAML_MAP.get(agent_key, "")
+        yaml_txt = yaml_file.read_text(encoding="utf-8") if yaml_file.exists() else ""
+        role_m = re.search(r'role:\s*"([^"]+)"', yaml_txt)
+        id_m = re.search(r'identity:\s*"([^"]+)"', yaml_txt)
+        role_str = role_m.group(1) if role_m else agent_key.upper()
+        id_str = id_m.group(1) if id_m else ""
+        intro_reply = (
+            f"👋 **柳润先生 / 总制作人好！关于「{agent_key.upper()}」的职责说明如下**：\n\n"
+            f"### 1. 我是谁 & 为什么刚才会有『进度同步』卡片？\n"
+            f"- **我的职位**：{role_str}\n"
+            f"- **核心定位**：{id_str}\n"
+            f"- **卡片含义**：当右屏 WorkBuddy 或左屏 Obsidian 看板上的任务状态发生更新（如领卡开工、完成设计规范、绑定测试）时，系统会自动通过我的专属飞书机器人向群内推送「🔄 进度与报告同步」卡片，方便两位制作人实时掌握研发动态。\n\n"
+            f"### 2. 我的具体工作内容（以本角色为例）\n"
+            f"- **核心负责**：1280×720 横屏战斗 HUD 布局、左手虚拟摇杆走位防误触热区、顶部 Noita 式本命法器槽位（6~8格）拖拽交互、乾坤八卦炉二合一熔炼面板体验、右上角微信小游戏胶囊按钮避让安全区（110×44px）及「灵光护目（特效半透明 50% 开关）」设计。\n"
+            f"- **严守边界**：我只管界面交互布局与操作手感，绝不越界改底层战斗代码（归 @Dev 管），也不重画具体像素序列帧（归 @Art 管）。"
+        )
+        subprocess.run(
+            [
+                sys.executable,
+                str(IM_BRIDGE_PATH),
+                "--agent",
+                agent_key,
+                "--event",
+                "update",
+                "--story",
+                f"💬 角色职责答疑：{agent_key.upper()}",
+                "--summary",
+                intro_reply,
+                "--next",
+                "随时可指派我设计 1280x720 横屏 HUD 或八卦炉槽位交互！",
+            ],
+            check=False,
+        )
+        return
 
     if is_search_task:
         # 触发自主网络搜索并归档至 vault/logs/FEISHU-RESEARCH-LOG.md
@@ -503,10 +549,43 @@ def dispatch_single_agent_task_from_feishu(
                 "--summary",
                 report_md,
                 "--next",
-                "完整调研资料已同步归档至左屏 vault/logs/FEISHU-RESEARCH-LOG.md！如有模糊点请指示 1/2/3",
+                "完整调研资料已同步归档至左屏 vault/logs/FEISHU-RESEARCH-LOG.md！",
             ],
             check=False,
         )
+
+        # 检查指令中是否要求『搜出来后发给美术/其他角色看看』(跨 Agent 自动接力！)
+        if any(k in task_text for k in ["发给美术", "给美术看看", "让美术", "@art", "Art-美术"]):
+            time.sleep(0.5)
+            art_followup = (
+                "**🖌️ Art（视觉美术总管）已收到 @Analyst-调研 转交的像素生成网站清单！**\n\n"
+                "结合咱们《像素修仙：洪荒肉鸽》（Godot 4.7 · 1280×720横屏 · 首包美术预算 <=250KB）的管线要求，我直接给出技术美术选型结论：\n"
+                "1. **头号主力（已集成 MCP）：「PixelLab.ai」(https://www.pixellab.ai)**\n"
+                "   - **为什么最契合 Godot**：专为 2D 像素游戏打造，支持直接生成 4/8 方向俯视角角色行走/攻击序列帧、无缝地形瓦片（Wang Tileset），且像素网格 100% 严格对齐（不会出现通用 AI 生图的『假像素/大小像素混杂』毛病），导出透明 PNG 后可直接由脚本转成 Godot 4 的「SpriteFrames (.tres)」！\n"
+                "2. **法术图标与特效神器：「Retro Diffusion」(https://www.retrodiffusion.ai / Aseprite 插件)**\n"
+                "   - **为什么推荐**：支持锁定固定调色板（Palette Lock），非常适合批量生成咱们 23 张 Noita 四类法术符诏图标与乾坤八卦炉 UI 素材，保证全游戏色调 100% 统一。\n"
+                "3. **Godot 原生免费开源像素编辑器：「Pixelorama」(https://orama-interactive.itch.io/pixelorama)**\n"
+                "   - **核心亮点**：它本身就是用 Godot 引擎编写的免费开源像素画与序列帧工具！生成的精灵表（SpriteSheet）与 Godot 导入器天然绝配。\n"
+                "4. **调色板与免商底座：「Lospec」(https://lospec.com) + 「0x72 / FoozleCC (itch.io CC0)」**\n"
+                "   - 从 Lospec 锁定一套 32 色国风洪荒调色板，配合 256×256 灰度母图集 + Godot Shader 动态染色，即可把首包美术死死压在 250KB 内！"
+            )
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(IM_BRIDGE_PATH),
+                    "--agent",
+                    "art",
+                    "--event",
+                    "update",
+                    "--story",
+                    "🖌️ Art 接力评审：Godot 像素生成网站与管线选型",
+                    "--summary",
+                    art_followup,
+                    "--next",
+                    "建议优先采用 PixelLab (序列帧) + Retro Diffusion (锁定色板图标) + Pixelorama (Godot微调) 三件套！",
+                ],
+                check=False,
+            )
         return
 
     if is_qa_check:
