@@ -26,59 +26,46 @@ func setup(sb: Node2D) -> void:
 
 func _build_hud() -> void:
 	var root: Control = Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT); root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(root)
+	root.set_anchors_preset(Control.PRESET_FULL_RECT); root.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(root)
 	lbl_status = Label.new(); lbl_status.position = Vector2(20, 14)
 	lbl_status.add_theme_font_size_override("font_size", 15); root.add_child(lbl_status)
-
-	var top_box: VBoxContainer = VBoxContainer.new()
-	top_box.position = Vector2(310, 8); top_box.custom_minimum_size = Vector2(640, 125)
-	root.add_child(top_box)
+	var top_box: VBoxContainer = VBoxContainer.new(); top_box.position = Vector2(310, 8); top_box.custom_minimum_size = Vector2(640, 125); root.add_child(top_box)
 	lbl_wand_title = Label.new(); lbl_wand_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl_wand_title.add_theme_font_size_override("font_size", 15); top_box.add_child(lbl_wand_title)
-	hbox_active_slots = HBoxContainer.new(); hbox_active_slots.alignment = BoxContainer.ALIGNMENT_CENTER
-	top_box.add_child(hbox_active_slots)
-
-	var bag_row: HBoxContainer = HBoxContainer.new(); bag_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	top_box.add_child(bag_row)
+	hbox_active_slots = HBoxContainer.new(); hbox_active_slots.alignment = BoxContainer.ALIGNMENT_CENTER; top_box.add_child(hbox_active_slots)
+	var bag_row: HBoxContainer = HBoxContainer.new(); bag_row.alignment = BoxContainer.ALIGNMENT_CENTER; top_box.add_child(bag_row)
 	hbox_bag_slots = HBoxContainer.new(); bag_row.add_child(hbox_bag_slots)
 	btn_resume = Button.new(); btn_resume.text = "▶️ 完成调槽·恢复战斗"; btn_resume.visible = false
-	btn_resume.pressed.connect(func() -> void:
-		_selected_pool = ""; _selected_idx = -1; btn_resume.visible = false
-		EventBus.wand_edit_mode_toggled.emit(false); _refresh_slot_buttons()
-	)
+	btn_resume.pressed.connect(func() -> void: _selected_pool = ""; _selected_idx = -1; btn_resume.visible = false; EventBus.wand_edit_mode_toggled.emit(false); _refresh_slot_buttons())
 	bag_row.add_child(btn_resume)
-
 	btn_vfx_eye = Button.new(); btn_vfx_eye.position = Vector2(970, 14); btn_vfx_eye.size = Vector2(165, 36)
 	btn_vfx_eye.text = "👁️ 灵光护目:100%[V]"; btn_vfx_eye.pressed.connect(_toggle_vfx_opacity); root.add_child(btn_vfx_eye)
-	var btn_sw: Button = Button.new(); btn_sw.position = Vector2(970, 56); btn_sw.size = Vector2(165, 36)
-	btn_sw.text = "🗡️ 切换本命法器[Tab]"
-	btn_sw.pressed.connect(func() -> void: sandbox.load_wand_by_index(sandbox.current_wand_idx + 1))
-	root.add_child(btn_sw)
-
+	var btn_sw: Button = Button.new(); btn_sw.position = Vector2(970, 56); btn_sw.size = Vector2(165, 36); btn_sw.text = "🗡️ 切换本命法器[Tab]"
+	btn_sw.pressed.connect(func() -> void: sandbox.call("load_wand_by_index", int(sandbox.get("current_wand_idx")) + 1)); root.add_child(btn_sw)
 	btn_auto_pilot = Button.new(); btn_auto_pilot.position = Vector2(24, 652); btn_auto_pilot.size = Vector2(175, 46)
 	btn_auto_pilot.text = "🤖 神识托管: 关 [G]"; btn_auto_pilot.pressed.connect(_toggle_auto_pilot); root.add_child(btn_auto_pilot)
-	var btn_draft: Button = Button.new(); btn_draft.position = Vector2(215, 652); btn_draft.size = Vector2(195, 46)
-	btn_draft.text = "🎁 天道赐法·三选一[Space]"
-	btn_draft.pressed.connect(func() -> void: _open_draft_modal(sandbox.player_level, DataManager.roll_level_up_draft(3)))
-	root.add_child(btn_draft)
-	var btn_fuse: Button = Button.new(); btn_fuse.position = Vector2(425, 652); btn_fuse.size = Vector2(215, 46)
-	btn_fuse.text = "🔥 乾坤八卦炉二合一 [F]"; btn_fuse.pressed.connect(_trigger_bagua_fuse); root.add_child(btn_fuse)
-
-	draft_panel = PanelContainer.new(); draft_panel.position = Vector2(320, 175)
-	draft_panel.custom_minimum_size = Vector2(640, 340); draft_panel.visible = false
-	root.add_child(draft_panel)
+	var btn_draft: Button = Button.new(); btn_draft.position = Vector2(215, 652); btn_draft.size = Vector2(195, 46); btn_draft.text = "🎁 天道赐法·三选一[Space]"
+	btn_draft.pressed.connect(func() -> void: _open_draft_modal(int(sandbox.get("player_level")), DataManager.roll_level_up_draft(3))); root.add_child(btn_draft)
+	var btn_fuse: Button = Button.new(); btn_fuse.position = Vector2(425, 652); btn_fuse.size = Vector2(215, 46); btn_fuse.text = "🔥 乾坤八卦炉二合一 [F]"
+	btn_fuse.pressed.connect(_trigger_bagua_fuse); root.add_child(btn_fuse)
+	var btn_wave: Button = Button.new(); btn_wave.position = Vector2(655, 652); btn_wave.size = Vector2(195, 46); btn_wave.text = "⏭️ 跃迁下一波兽潮 [N]"
+	btn_wave.pressed.connect(func() -> void: sandbox.call("_apply_wave_config", int(sandbox.get("wave_index")) + 1)); root.add_child(btn_wave)
+	draft_panel = PanelContainer.new(); draft_panel.position = Vector2(320, 175); draft_panel.custom_minimum_size = Vector2(640, 340); draft_panel.visible = false; root.add_child(draft_panel)
 	draft_vbox = VBoxContainer.new(); draft_panel.add_child(draft_vbox)
 
 func _process(_delta: float) -> void:
 	if sandbox == null: return
-	var w: Dictionary = sandbox.wand_state
+	var w: Dictionary = sandbox.get("wand_state") as Dictionary
 	var shuf_txt: String = "⚠️乱序随机" if bool(w.get("is_shuffle", false)) else "✅道心稳固(左→右)"
-	lbl_wand_title.text = "【%s】 %s | 灵力: %d/%d | 点击任意两槽即时互换(自动时停)" % [
-		str(w.get("name", "法器")), shuf_txt, int(w.get("current_mana", 0.0)), int(w.get("mana_max", 300.0))
+	var wrap_txt: String = " | 🔄周天回绕生效!" if bool(sandbox.get("last_wrap_triggered")) else ""
+	lbl_wand_title.text = "【%s】 %s | 灵力: %d/%d%s | 点击任意两槽即时互换(时停)" % [
+		str(w.get("name", "法器")), shuf_txt, int(w.get("current_mana", 0.0)), int(w.get("mana_max", 300.0)), wrap_txt
 	]
-	lbl_status.text = "境界 Lv.%d (灵气 %d/%d) | 斩妖: %d | 同屏弹幕: %d/150 (超150万剑归一)\n操作: WASD/左下拖拽移动 | 点槽位时停编程 | Space三选一 | F八卦炉合成 | Tab换法器" % [
-		sandbox.player_level, sandbox.player_exp, sandbox.player_next_exp, sandbox.kill_count, sandbox.projectiles.size()
+	var bname: String = str(sandbox.get("active_boss_name"))
+	var boss_txt: String = " | ⚠️%s HP:%d/%d" % [bname, int(sandbox.get("active_boss_hp")), int(sandbox.get("active_boss_max_hp"))] if bname != "" else ""
+	lbl_status.text = "不周山 第%d/10波 | 境界 Lv.%d (灵气%d/%d) | 斩妖:%d | 弹幕:%d/150%s\n操作: WASD/左下拖拽 | 点槽位时停编程 | Space三选一 | F八卦炉 | N跳波测夔牛 | Tab换法器" % [
+		int(sandbox.get("wave_index")), int(sandbox.get("player_level")), int(sandbox.get("player_exp")),
+		int(sandbox.get("player_next_exp")), int(sandbox.get("kill_count")), (sandbox.get("projectiles") as Array).size(), boss_txt
 	]
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -86,9 +73,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var kc: Key = (event as InputEventKey).keycode
 	if kc == KEY_G: _toggle_auto_pilot()
 	elif kc == KEY_V: _toggle_vfx_opacity()
-	elif kc == KEY_TAB: sandbox.load_wand_by_index(sandbox.current_wand_idx + 1)
-	elif kc == KEY_SPACE: _open_draft_modal(sandbox.player_level, DataManager.roll_level_up_draft(3))
+	elif kc == KEY_TAB: sandbox.call("load_wand_by_index", int(sandbox.get("current_wand_idx")) + 1)
+	elif kc == KEY_SPACE: _open_draft_modal(int(sandbox.get("player_level")), DataManager.roll_level_up_draft(3))
 	elif kc == KEY_F: _trigger_bagua_fuse()
+	elif kc == KEY_N: sandbox.call("_apply_wave_config", int(sandbox.get("wave_index")) + 1)
 
 func _toggle_auto_pilot() -> void:
 	var next_val: bool = not sandbox.auto_pilot_enabled

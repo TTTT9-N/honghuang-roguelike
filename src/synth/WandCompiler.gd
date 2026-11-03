@@ -148,6 +148,7 @@ func _build_projectile_node(
 		"spell_id": str(base_spell.get("spell_id", "proj_taiyi_gold_sword")),
 		"name": str(base_spell.get("name", "太乙庚金剑")),
 		"element_tag": str(base_spell.get("element_tag", "metal")),
+		"trigger_cond": str(base_spell.get("trigger_condition", "on_hit")),
 		"damage": dmg * mult,
 		"speed": speed,
 		"spread_deg": spread_deg,
@@ -162,14 +163,12 @@ func _build_projectile_node(
 func fuse_two_spells(spell_id_a: String, spell_id_b: String) -> Dictionary:
 	var sa: Dictionary = DataManager.get_spell(spell_id_a)
 	var sb: Dictionary = DataManager.get_spell(spell_id_b)
-	if sa.is_empty() or sb.is_empty():
-		return {}
+	if sa.is_empty() or sb.is_empty(): return {}
 	var raw_mult: float = float(sa.get("damage_mult", 1.2)) * float(sb.get("damage_mult", 1.2))
 	var clamped_mult: float = DataManager.clamp_fused_multiplier(raw_mult)
-	var base_dmg: float = maxf(float(sa.get("base_damage", 28.0)), float(sb.get("base_damage", 28.0))) * 1.25
+	var base_dmg: float = clampf(maxf(float(sa.get("base_damage", 28.0)), float(sb.get("base_damage", 28.0))) * 1.15, 18.0, 85.0)
 	var merged_mods: Array = (sa.get("modifiers", []) as Array).duplicate(true)
-	for m: Variant in (sb.get("modifiers", []) as Array):
-		merged_mods.append(m)
+	for m: Variant in (sb.get("modifiers", []) as Array): merged_mods.append(m)
 
 	var fused_id: String = "fused_bagua_%d" % _fuse_counter
 	_fuse_counter += 1

@@ -6,6 +6,7 @@ extends Node
 
 const WANDS_JSON_PATH: String = "res://data/wands.json"
 const SKILLS_JSON_PATH: String = "res://data/skills.json"
+const MONSTERS_JSON_PATH: String = "res://data/monsters.json"
 const VALID_SPELL_TYPES: Array[String] = ["TRIGGER", "MULTICAST", "MODIFIER", "PROJECTILE"]
 const MIN_RECHARGE_TIME: float = 0.20
 const MIN_FUSE_MULT: float = 1.20
@@ -16,6 +17,8 @@ const MAX_TRIGGER_DEPTH: int = 3
 var wands_by_id: Dictionary = {}
 var spells_by_id: Dictionary = {}
 var wand_upgrades_by_id: Dictionary = {}
+var monsters_by_id: Dictionary = {}
+var waves_config: Array[Dictionary] = []
 var default_wand_id: String = "wand_qingping_box"
 var is_loaded: bool = false
 
@@ -66,7 +69,20 @@ func load_all_data() -> bool:
 			if uid != "":
 				wand_upgrades_by_id[uid] = u
 
-	is_loaded = (wands_by_id.size() > 0 and spells_by_id.size() > 0)
+	monsters_by_id.clear()
+	waves_config.clear()
+	var mon_raw: Dictionary = _load_json_dict(MONSTERS_JSON_PATH)
+	for m_item: Variant in (mon_raw.get("monsters", []) as Array):
+		if m_item is Dictionary:
+			var m: Dictionary = (m_item as Dictionary).duplicate(true)
+			var mid: String = str(m.get("monster_id", ""))
+			if mid != "":
+				monsters_by_id[mid] = m
+	for w_item: Variant in (mon_raw.get("waves", []) as Array):
+		if w_item is Dictionary:
+			waves_config.append((w_item as Dictionary).duplicate(true))
+
+	is_loaded = (wands_by_id.size() > 0 and spells_by_id.size() > 0 and monsters_by_id.size() > 0)
 	return is_loaded
 
 
@@ -134,17 +150,23 @@ func roll_level_up_draft(count: int = 3, upgrade_chance: float = 0.25) -> Array[
 	return options
 
 
+func get_monster(monster_id: String) -> Dictionary:
+	if monsters_by_id.has(monster_id):
+		return (monsters_by_id[monster_id] as Dictionary).duplicate(true)
+	return {}
+
+
 func run_self_test() -> bool:
 	var qingping: Dictionary = get_wand("wand_qingping_box")
 	if qingping.is_empty() or int(qingping.get("bag_capacity", 0)) != 4:
 		return false
-	if spells_by_id.size() < 23 or wand_upgrades_by_id.size() < 6:
+	if spells_by_id.size() < 23 or wand_upgrades_by_id.size() < 6 or monsters_by_id.size() < 7:
 		return false
 	var clamped_high: float = clamp_fused_multiplier(9.99)
 	if not is_equal_approx(clamped_high, MAX_FUSE_MULT):
 		return false
 	print_rich(
-		"[color=green][PASS] DataManager Self-Test OK: Wands=%d | Spells=%d (4 Types) | WandUpgrades=%d | BagCap=4[/color]"
-		% [wands_by_id.size(), spells_by_id.size(), wand_upgrades_by_id.size()]
+		"[color=green][PASS] DataManager Self-Test OK: Wands=%d | Spells=%d (4 Types) | WandUpgrades=%d | Monsters=%d | Waves=%d | BagCap=4[/color]"
+		% [wands_by_id.size(), spells_by_id.size(), wand_upgrades_by_id.size(), monsters_by_id.size(), waves_config.size()]
 	)
 	return true

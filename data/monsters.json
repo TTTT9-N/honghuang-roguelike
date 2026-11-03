@@ -1,0 +1,104 @@
+{
+  "version": "1.0.0",
+  "schema": "02-CONTRACTS#MonstersAndWaves",
+  "stage_id": "stage_01_buzhoushan",
+  "stage_name": "不周山遗址",
+  "monsters": [
+    {
+      "monster_id": "mob_bone_imp",
+      "name": "白骨小妖",
+      "tier": "normal",
+      "hp": 38.0,
+      "speed": 92.0,
+      "damage": 6.0,
+      "exp": 8,
+      "scale": 1.0,
+      "color_hex": "#EF4444",
+      "atlas_region": "mob_normal"
+    },
+    {
+      "monster_id": "mob_blood_bat",
+      "name": "血海冥蝠",
+      "tier": "normal",
+      "hp": 26.0,
+      "speed": 132.0,
+      "damage": 5.0,
+      "exp": 9,
+      "scale": 0.9,
+      "color_hex": "#F43F5E",
+      "atlas_region": "mob_normal"
+    },
+    {
+      "monster_id": "mob_flame_wolf",
+      "name": "祸斗火狼",
+      "tier": "normal",
+      "hp": 58.0,
+      "speed": 108.0,
+      "damage": 9.0,
+      "exp": 12,
+      "scale": 1.1,
+      "color_hex": "#FB923C",
+      "atlas_region": "mob_normal"
+    },
+    {
+      "monster_id": "mob_frost_serpent",
+      "name": "玄水寒蟒",
+      "tier": "elite",
+      "hp": 145.0,
+      "speed": 76.0,
+      "damage": 14.0,
+      "exp": 22,
+      "scale": 1.25,
+      "color_hex": "#38BDF8",
+      "atlas_region": "mob_elite"
+    },
+    {
+      "monster_id": "mob_thunder_ape",
+      "name": "紫电魔猿",
+      "tier": "elite",
+      "hp": 210.0,
+      "speed": 84.0,
+      "damage": 18.0,
+      "exp": 28,
+      "scale": 1.35,
+      "color_hex": "#A855F7",
+      "atlas_region": "mob_elite"
+    },
+    {
+      "monster_id": "boss_chi_mei",
+      "name": "【小妖王·山海魑魅】",
+      "tier": "miniboss",
+      "hp": 950.0,
+      "speed": 78.0,
+      "damage": 22.0,
+      "exp": 120,
+      "scale": 1.65,
+      "color_hex": "#E879F9",
+      "atlas_region": "boss_kui_ox"
+    },
+    {
+      "monster_id": "boss_kui_ox",
+      "name": "【洪荒妖神·流波山夔牛】",
+      "tier": "boss",
+      "hp": 2600.0,
+      "speed": 72.0,
+      "damage": 32.0,
+      "exp": 500,
+      "scale": 2.1,
+      "color_hex": "#C084FC",
+      "atlas_region": "boss_kui_ox"
+    }
+  ],
+  "waves": [
+    { "wave": 1,  "duration": 20.0, "spawn_interval": 0.55, "pool": ["mob_bone_imp"], "boss_id": "" },
+    { "wave": 2,  "duration": 20.0, "spawn_interval": 0.48, "pool": ["mob_bone_imp", "mob_blood_bat"], "boss_id": "" },
+    { "wave": 3,  "duration": 22.0, "spawn_interval": 0.42, "pool": ["mob_bone_imp", "mob_flame_wolf", "mob_frost_serpent"], "boss_id": "" },
+    { "wave": 4,  "duration": 22.0, "spawn_interval": 0.38, "pool": ["mob_blood_bat", "mob_flame_wolf", "mob_frost_serpent"], "boss_id": "" },
+    { "wave": 5,  "duration": 25.0, "spawn_interval": 0.40, "pool": ["mob_flame_wolf", "mob_thunder_ape"], "boss_id": "boss_chi_mei" },
+    { "wave": 6,  "duration": 22.0, "spawn_interval": 0.35, "pool": ["mob_flame_wolf", "mob_frost_serpent", "mob_thunder_ape"], "boss_id": "" },
+    { "wave": 7,  "duration": 22.0, "spawn_interval": 0.32, "pool": ["mob_blood_bat", "mob_frost_serpent", "mob_thunder_ape"], "boss_id": "" },
+    { "wave": 8,  "duration": 24.0, "spawn_interval": 0.30, "pool": ["mob_flame_wolf", "mob_thunder_ape"], "boss_id": "" },
+    { "wave": 9,  "duration": 24.0, "spawn_interval": 0.28, "pool": ["mob_frost_serpent", "mob_thunder_ape"], "boss_id": "" },
+    { "wave": 10, "duration": 45.0, "spawn_interval": 0.32, "pool": ["mob_frost_serpent", "mob_thunder_ape"], "boss_id": "boss_kui_ox" }
+  ]
+}

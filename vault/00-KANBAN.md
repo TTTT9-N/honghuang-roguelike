@@ -6,8 +6,6 @@ kanban-plugin: board
 
 ## 📋 待办 (Backlog)
 
-- [ ] [[S1.2-横屏幸存者清屏与自动索敌战斗]] #Week1 #幸存者清屏与神识挂机 #需QA @05-Dev @01-Analyst
-- [ ] [[S1.3-八卦乾坤炉功法合成系统]] #Week2 #Noita随时拖拽槽位与储物袋 #需QA @05-Dev @04-UX
 - [ ] [[S1.4-洪荒山海舆图AI动态奇遇]] #Week2 #山海奇遇与QA全链路回归 #需QA @01-Analyst @05-Dev @06-QA
 
 
@@ -15,9 +13,7 @@ kanban-plugin: board
 
 
 
-
 ## 🛡️ QA测试 (QA Gate)
-
 
 
 
@@ -25,6 +21,8 @@ kanban-plugin: board
 
 - [x] [[S1.0-洪荒视觉风格与大创申报准备]] #Week1 #1280x720横屏HUD与视听规范 #免QA直达 @04-UX @07-Art @08-Audio
 - [x] [[S1.1-全局信号总线与数据加载器]] #Week1 #单法器储物袋与23原语基座 #QA已通过 @03-Architect @01-Analyst @05-Dev @06-QA
+- [x] [[S1.2-横屏幸存者清屏与自动索敌战斗]] #Week1 #10波兽潮夔牛Boss与神识挂机 #QA已通过 @05-Dev @01-Analyst @06-QA
+- [x] [[S1.3-八卦乾坤炉功法合成系统]] #Week1 #Noita编译回绕与随时拖拽储物袋 #QA已通过 @05-Dev @04-UX @06-QA
 
 
 ## ✅ 已完成 (Done)

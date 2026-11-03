@@ -10,3 +10,7 @@
 | `2026-11-04 01:22:34` | **`@AUDIO`** | `[[S1.0]]` | **`Gemini (音频管线)`** | 生成 12 原子 Chiptune 音效 (50.09KB) 与 audio_manifest.json ➔ 完成防爆音清单交付 |
 | `2026-11-04 01:22:34` | **`@DEV`** | `[[S1.1]]` | **`Gemini (1-6分代码主力)`** | 编写 EventBus.gd (51行) 与 DataManager.gd (145行) ➔ 完成基础加载器编写 |
 | `2026-11-04 01:23:37` | **`@QA`** | `[[S1.1]]` | **`Codex CLI (gpt-6.1-sol)`** | 你是《像素修仙：洪荒肉鸽》的 @Architect 与 @QA（由本机 Codex CLI gpt-6.1-sol 驱动）。请读取 src/core/Event ➔ **《Codex CLI (gpt-6.1-sol) 实机架构与安全锁复核报告》**  只读静审，未实机验证。  ① EventBus类型、契约齐；DataManager:37未验JSON字段类型、44行袋容量非固定4；draft:114参数无界，可重复/缺项。  ② Shader推断兼容WebGL2，但覆盖COLOR丢失modulate；4.7.2待实测（ |
+| `2026-11-04 02:22:15` | **`@PM`** | `[[Week1-Plan]]` | **`Gemini (WorkBuddy主脑)`** | [2026-11-04 02:22:15] 修正四周里程碑表(深度融合Noita机制)写入AGENTS.md并统筹启动Week 1 ➔ 已完成全员排期与派单 |
+| `2026-11-04 02:22:15` | **`@ANALYST`** | `[[S1.2-T2]]` | **`Gemini (WorkBuddy主脑)`** | [2026-11-04 02:22:15] 编写 res://data/monsters.json (5种洪荒异兽+第5波山海魑魅+第10波夔牛Boss+10波 ➔ 完成 monsters.json 配表并接入 DataManager |
+| `2026-11-04 02:22:15` | **`@DEV`** | `[[S1.2 & S1.3]]` | **`Gemini + Codex双核`** | [2026-11-04 02:22:15] 实装 BattleSandbox.gd (10波兽潮/夔牛Boss/神识托管/万剑归一) 与 WandCompile ➔ 全部7个.gd脚本均 <=199行，无头编译0报错 |
+| `2026-11-04 02:23:16` | **`@DEV`** | `[[S1.2-S1.3-Week1]]` | **`Codex CLI (gpt-6.1-sol)`** | [本机时间: 2026-11-04 02:22:15] 你是《像素修仙：洪荒肉鸽》的 @Dev (核心算法攻坚) 与 @QA（由本机 Codex CLI gpt ➔ 《Week 1 核心闭环 Codex 实机核验报告》  结论：未闭环。本次只读静态核验，未运行引擎实测。  1. [编译器](/D:/workbuddy%20work/像素修仙游戏/src/synth/WandCompiler.gd:77)有左至右抽取、递归≤3、单次回绕及倍率[1.2,1.8]锁；定时触发未实现，重复合成仍可叠加基伤。 2. [战场](/D |

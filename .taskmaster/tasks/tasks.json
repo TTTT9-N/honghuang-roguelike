@@ -82,7 +82,7 @@
         "id": 3,
         "title": "S1.2-横屏幸存者清屏与自动索敌战斗",
         "description": "在 1280x720 横屏竞技场实现主角 8 向移动、灵力池自动恢复、按 CastBlock 执行自动索敌发射、150 上限弹幕对象池（含命中触发 on_hit_payload 嵌套引爆）及环形兽潮刷怪器。",
-        "status": "pending",
+        "status": "review",
         "dependencies": [
           2
         ],
@@ -124,7 +124,7 @@
         "id": 4,
         "title": "S1.3-八卦乾坤炉功法合成系统",
         "description": "实现类 Noita 法器槽位左至右抽取/回绕/触发嵌套编译器 WandCompiler.gd，以及将两张法术卡熔炼压缩为 1 格复合神通卡的乾坤八卦炉 BaguaFurnace.gd。",
-        "status": "pending",
+        "status": "review",
         "dependencies": [
           2,
           3
@@ -209,7 +209,7 @@
     ],
     "metadata": {
       "created": "2026-11-03T00:55:00.000Z",
-      "updated": "2026-11-03T17:47:56.987555+00:00",
+      "updated": "2026-11-03T18:31:07.982054+00:00",
       "description": "《像素修仙：洪荒肉鸽》第一阶段 MVP 任务库（与左屏 Obsidian vault/00-KANBAN.md 及 vault/stories/S1.0~S1.4 实时双向映射）"
     }
   }
