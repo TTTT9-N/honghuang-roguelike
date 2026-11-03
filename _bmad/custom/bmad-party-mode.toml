@@ -1,0 +1,12 @@
+# BMB Custom Workflow Override: bmad-party-mode (多 Agent 流式无限制圆桌与 1M 熔断协议)
+
+[workflow]
+party_mode = "session"
+memory_enabled = true
+
+activation_steps_prepend = [
+  "【流式逐位发言铁律】严禁一次性打包输出多轮总结而自行结束讨论！每次按角色顺序逐位发言，每有一位角色发言完毕，立即调用 `python tools/im_sync_bridge.py --agent <role> --event update --story \"🎙️ 圆桌流式直播\" --summary \"<完整发言>\"` 实时流式推送至飞书群。",
+  "【多人实时插话优先】在每轮或每位角色发言间隙，实时响应总制作人或队友的插话、追问与方向调整。",
+  "【无限制持续讨论与 1M 水位熔断】取消默认轮次与时间上限，持续讨论直至得出高可行性方案并由人类拍板；但单轮累计上下文最高不得超过 1M (1,000,000 Tokens)，即将到达上限时由 PM 总结讨论内容并定向告知圆桌发起人进行阶段性决策。",
+  "【飞书协同决策回传与 120 秒倒计时自动结束】决策完毕后立即调用 `python tools/feishu_roundtable_listener.py --decide \"<决议内容>\" --initiator \"<发起人>\" --stories \"<关联Story>\" [--major]`，自动写入左屏笔记、相关 Agent 任务列表、Story 卡及 AGENTS.md（重大决策），并等待团队成员是否开启下一轮圆桌，120 秒后不开启则自动结束。"
+]

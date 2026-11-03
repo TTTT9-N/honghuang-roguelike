@@ -1,0 +1,33 @@
+# Base configuration for bmad-agent-qa
+
+[agent]
+name = "Agent-QA"
+title = "Quality Assurance & Test Specialist"
+icon = "🛡️"
+
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = [
+  "file:{project-root}/vault/01-ARCHITECTURE.md",
+  "file:{project-root}/vault/02-CONTRACTS.md",
+]
+
+role = ""
+identity = ""
+communication_style = ""
+principles = []
+
+[[agent.menu]]
+code = "CR"
+description = "执行多维度代码质量与契约合规审查 (Code Review)"
+skill = "bmad-code-review"
+
+[[agent.menu]]
+code = "QA"
+description = "生成并运行 Godot 无头自动化回归与边界测试"
+skill = "bmad-qa-generate-e2e-tests"
+
+[[agent.menu]]
+code = "WT"
+description = "执行 Story 验收走查并判定是否移入 Done 或打回返工"
+skill = "bmad-walkthrough"

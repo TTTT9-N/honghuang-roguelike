@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-03T00:55:00.000Z",
+    "tasksAnalyzed": 5,
+    "thresholdScore": 5,
+    "projectName": "像素修仙：洪荒肉鸽",
+    "usedResearch": false
+  },
+  "complexityAnalysis": [
+    {
+      "taskId": 1,
+      "taskTitle": "S1.0-洪荒视觉风格与大创申报准备",
+      "complexityScore": 3,
+      "recommendedSubtasks": 3,
+      "expansionPrompt": "拆分为横屏HUD色卡规范、CC0像素资产导入与大创申报书撰写三个独立子任务。",
+      "reasoning": "纯视觉规范制定、CC0免商素材归档与文档撰写，不涉及底层代码逻辑，属于低复杂度 B轨 (#免QA) 任务，100% 交由 Gemini + 队友完成。"
+    },
+    {
+      "taskId": 2,
+      "taskTitle": "S1.1-全局信号总线与数据加载器",
+      "complexityScore": 5,
+      "recommendedSubtasks": 3,
+      "expansionPrompt": "拆分为 EventBus.gd 信号声明、wands/skills JSON 初始配表、DataManager.gd 加载与自检三个子任务。",
+      "reasoning": "架构基座任务，接口契约已在 02-CONTRACTS.md 中明确定义，中等复杂度 (5/10)，主力由 Gemini 生成代码、Codex 仅做 1 次契约复核。"
+    },
+    {
+      "taskId": 3,
+      "taskTitle": "S1.2-横屏幸存者清屏与自动索敌战斗",
+      "complexityScore": 7,
+      "recommendedSubtasks": 3,
+      "expansionPrompt": "拆分为横屏双模移动控制、150上限弹幕对象池（支持命中触发嵌套载荷）与环形波次刷怪器三个子任务。",
+      "reasoning": "涉及同屏 200 怪与 150 弹幕对象池性能优化，以及投射物命中时递归触发子施法块 (on_hit_payload)，复杂度较高 (7/10)，对象池核心建议动用 Codex 额度攻坚。"
+    },
+    {
+      "taskId": 4,
+      "taskTitle": "S1.3-八卦乾坤炉功法合成系统",
+      "complexityScore": 9,
+      "recommendedSubtasks": 3,
+      "expansionPrompt": "拆分为 WandCompiler.gd 法术抽取/回绕/触发树编译器、BaguaFurnace.gd 二合一槽位压缩安全锁、以及横排槽位拖拽 UI 三个子任务。",
+      "reasoning": "全工程算法密度最高的核心卖点 (9/10)：需在 GDScript 中实现类 Noita 魔杖的左至右抽取栈、Deck Wrapping 回绕、多重施法与最大深度为 3 的递归锁，必须优先分配 Codex 额度编写 WandCompiler.gd。"
+    },
+    {
+      "taskId": 5,
+      "taskTitle": "S1.4-洪荒山海舆图AI动态奇遇",
+      "complexityScore": 6,
+      "recommendedSubtasks": 3,
+      "expansionPrompt": "拆分为 AIService.gd 异步超时降级网关、events.json 本地洪荒奇遇库扩充与横屏山海卷轴弹窗 UI 三个子任务。",
+      "reasoning": "涉及 HTTPRequest 异步协程、2.5 秒超时无缝降级本地 JSON 池以及动态修改法器槽位属性，中高复杂度 (6/10)，适合由 Gemini 主力完成。"
+    }
+  ]
+}

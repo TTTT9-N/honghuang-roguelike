@@ -1,13 +1,22 @@
 {
   "mcpServers": {
     "godot-mcp": {
-      "command": "npx",
+      "command": "node",
       "args": [
-        "-y",
-        "@satelliteoflove/godot-mcp"
+        "D:/workbuddy work/像素修仙游戏/tools/mcp-servers/node_modules/@satelliteoflove/godot-mcp/dist/cli.js"
       ],
       "env": {
         "GODOT_PATH": "C:/Users/TN/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe"
+      }
+    },
+    "task-master-ai": {
+      "command": "node",
+      "args": [
+        "D:/workbuddy work/像素修仙游戏/tools/mcp-servers/node_modules/task-master-ai/dist/mcp-server.js"
+      ],
+      "env": {
+        "TASK_MASTER_TOOLS": "all",
+        "TASK_MASTER_PROJECT_ROOT": "D:/workbuddy work/像素修仙游戏"
       }
     }
   }

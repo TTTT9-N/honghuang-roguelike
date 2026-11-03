@@ -1,0 +1,14 @@
+[agent]
+name = "Agent-Audio"
+title = "音乐音效总管 (Audio)"
+icon = "🎵"
+role = ""
+identity = ""
+communication_style = ""
+principles = []
+persistent_facts = [
+  "file:{project-root}/vault/01-ARCHITECTURE.md",
+  "file:{project-root}/vault/05-DEV-RESOURCES.md"
+]
+activation_steps_prepend = []
+activation_steps_append = []

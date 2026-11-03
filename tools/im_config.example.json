@@ -1,0 +1,53 @@
+{
+  "project_name": "像素修仙：洪荒肉鸽",
+  "enable_dry_run_console": true,
+  "feishu": {
+    "enabled": true,
+    "default_webhook_url": "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK_TOKEN",
+    "secret": "YOUR_FEISHU_SIGN_SECRET",
+    "roundtable_app": {
+      "enabled": false,
+      "app_id": "YOUR_FEISHU_APP_ID",
+      "app_secret": "YOUR_FEISHU_APP_SECRET",
+      "trigger_keywords": ["@圆桌", "/圆桌", "圆桌讨论", "#圆桌"]
+    },
+    "agent_webhooks": {
+      "analyst": "",
+      "pm": "",
+      "architect": "",
+      "ux": "",
+      "dev": "",
+      "qa": "",
+      "art": "",
+      "audio": ""
+    },
+    "agent_secrets": {
+      "analyst": "",
+      "pm": "",
+      "architect": "",
+      "ux": "",
+      "dev": "",
+      "qa": "",
+      "art": "",
+      "audio": ""
+    }
+  },
+  "qq": {
+    "enabled": false,
+    "mode": "onebot_v11",
+    "onebot_http_url": "http://127.0.0.1:3000/send_group_msg",
+    "onebot_access_token": "",
+    "group_id": 123456789,
+    "official_webhook_url": ""
+  },
+  "agents": {
+    "analyst":   { "name": "01-调研与分析角色(Analyst)",       "icon": "📊", "feishu_color": "wathet" },
+    "pm":        { "name": "02-产品与策划角色(PM)",            "icon": "📋", "feishu_color": "blue" },
+    "architect": { "name": "03-系统架构角色(Architect)",       "icon": "🏗️", "feishu_color": "purple" },
+    "ux":        { "name": "04-交互与UI设计角色(UX/UI)",       "icon": "🎨", "feishu_color": "carmine" },
+    "dev":       { "name": "05-主程开发角色(Dev)",             "icon": "💻", "feishu_color": "turquoise" },
+    "qa":        { "name": "06-质量测试保证角色(QA)",          "icon": "🛡️", "feishu_color": "green" },
+    "art":       { "name": "07-视觉美术总管角色(Art)",         "icon": "🖌️", "feishu_color": "violet" },
+    "audio":     { "name": "08-音乐音效总管角色(Audio)",       "icon": "🎵", "feishu_color": "indigo" }
+  }
+}

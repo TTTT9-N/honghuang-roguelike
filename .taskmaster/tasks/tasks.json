@@ -1,0 +1,216 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "S1.0-洪荒视觉风格与大创申报准备",
+        "description": "确立 1280x720 横屏 HUD 与本命法器槽位栏视觉规范、Noita 四类法术原语边框色卡，整合 CC0 免商像素素材并完成高校大创申报材料准备。",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "details": "对应左屏卡片：[[S1.0-洪荒视觉风格与大创申报准备]] | 路由轨道：B轨 (#免QA) | 负责角色：队友 (01-Analyst + 04-UX) | 推荐模型：Gemini (复杂度 3/10)。\n1. 制定 1280x720 横屏安全区（避开右上角微信胶囊按钮 100px*40px）；\n2. 定义 TRIGGER(紫金 #C084FC)、MULTICAST(青蓝 #38BDF8)、MODIFIER(翠绿 #4ADE80)、PROJECTILE(赤红 #F87171) 四类原语边框；\n3. 从 05-DEV-RESOURCES 导入 CC0 像素角色、妖兽与法术弹道序列帧；\n4. 整理高校大创计划立项申报书初稿。",
+        "testStrategy": "人工视觉终审：检查 assets/sprites/ 目录命名规范与 1280x720 横屏 UI 草图布局（B轨跳过 Agent-06 QA 门禁，直接进待验收）。",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "制定 1280x720 横屏 HUD 布局与四类法术原语色卡规范",
+            "description": "设计左半屏虚拟摇杆区、顶部居中 6~8 格本命法器槽位条，避开右上角微信胶囊安全区。",
+            "status": "pending",
+            "dependencies": [],
+            "details": "输出 UI 布局说明并对齐 01-ARCHITECTURE.md。"
+          },
+          {
+            "id": 2,
+            "title": "拉取并规范化 CC0 免商像素角色与法术特效贴图",
+            "description": "基于 05-DEV-RESOURCES 下载 0x72 / Kenney / FoozleCC 像素资产并按统一尺寸放入 res://assets/sprites/。",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "details": "确保 Nearest 采样无模糊，首包体积严控在 4MB 以内。"
+          },
+          {
+            "id": 3,
+            "title": "撰写高校大创项目立项申报书初稿与核对截止日期",
+            "description": "结合山海经非遗文化与 AI 多智能体技术亮点输出立项书。",
+            "status": "pending",
+            "dependencies": [],
+            "details": "由在读队友对接学校创新创业学院。"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "S1.1-全局信号总线与数据加载器",
+        "description": "实装 Godot 4.7 全局信号总线 EventBus.gd、只读数据加载器 DataManager.gd，以及首批本命法器表 wands.json 与 Noita 四大法术原语表 skills.json。",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "details": "对应左屏卡片：[[S1.1-全局信号总线与数据加载器]] | 路由轨道：A轨 (#需QA) | 负责角色：总制作人 (05-Dev) + 队友 (01-Analyst) | 推荐模型：Gemini 负责配表与加载器，Codex 审查信号契约 (复杂度 5/10)。\n严格遵循 vault/02-CONTRACTS.md 定义全部全局信号，使用 Godot 4.7 显式静态类型，单文件 <= 200 行。",
+        "testStrategy": "运行 Godot 4.7.2 --headless --quit 校验 0 Error / 0 Warning，验证 DataManager 启动自动打印已加载的法器与法术原语数量。",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "编写全局信号总线 res://src/core/EventBus.gd 并挂载 Autoload",
+            "description": "按 02-CONTRACTS.md 完整声明战斗、法器编译、八卦炉合成与山海奇遇四大类强类型信号。",
+            "status": "pending",
+            "dependencies": [],
+            "details": "写入 project.godot [autoload] 节。"
+          },
+          {
+            "id": 2,
+            "title": "创建 res://data/wands.json 与 res://data/skills.json 初始配表",
+            "description": "配置初始法器『青萍剑匣』与首批 8 个涵盖 TRIGGER / MULTICAST / MODIFIER / PROJECTILE 四类的洪荒法术词条。",
+            "status": "pending",
+            "dependencies": [],
+            "details": "100% 符合 02-CONTRACTS.md JSON Schema。"
+          },
+          {
+            "id": 3,
+            "title": "实现 res://src/core/DataManager.gd 数据加载与 Schema 校验器",
+            "description": "读取并缓存 wands.json、skills.json、monsters.json、events.json，提供 get_wand_data / get_skill_data 强类型查询接口。",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "附带无头自检日志输出，交由 Agent-06 (QA) 执行四道门禁检验。"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "S1.2-横屏幸存者清屏与自动索敌战斗",
+        "description": "在 1280x720 横屏竞技场实现主角 8 向移动、灵力池自动恢复、按 CastBlock 执行自动索敌发射、150 上限弹幕对象池（含命中触发 on_hit_payload 嵌套引爆）及环形兽潮刷怪器。",
+        "status": "pending",
+        "dependencies": [
+          2
+        ],
+        "priority": "high",
+        "details": "对应左屏卡片：[[S1.2-横屏幸存者清屏与自动索敌战斗]] | 路由轨道：A轨 (#需QA) | 负责角色：总制作人 (05-Dev) | 推荐模型：Codex 编写对象池与触发器引爆核心，Gemini 编写移动与刷怪器 (复杂度 7/10)。\n同屏投射物硬上限 MAX_ACTIVE_PROJECTILES = 150，超出自动转化为伤害倍率。",
+        "testStrategy": "Godot 4.7.2 实机与无头测试：验证投射物命中妖兽时能正确在受击点引爆 on_hit_payload 子法术块，同屏百怪稳定 60 FPS。",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "实现 PlayerController.gd (1280x720 横屏左半区摇杆 + WASD 双模移动)",
+            "description": "使用 CharacterBody2D 实现丝滑 8 向移动与受击无敌帧。",
+            "status": "pending",
+            "dependencies": [],
+            "details": "单文件 <= 150 行。"
+          },
+          {
+            "id": 2,
+            "title": "实现 ProjectilePool.gd 投射物对象池与 on_hit_payload 链式触发器",
+            "description": "预分配 150 个弹幕节点，支持 MODIFIER 修正属性（雷链、穿透、毒沼）及命中时递归生成子施法块弹幕。",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "details": "建议调用 Codex 攻坚此核心组件。"
+          },
+          {
+            "id": 3,
+            "title": "实现 AutoSkillCaster.gd 法器轮询施法器与 WaveSpawner.gd 环形刷怪器",
+            "description": "按 cast_delay / recharge_time 轮询发射 CastBlock，并在 1280x720 视野外圈环形刷新洪荒妖兽与掉落灵气珠。",
+            "status": "pending",
+            "dependencies": [
+              2
+            ],
+            "details": "通过 EventBus 发送伤害与升级三选一信号。"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "S1.3-八卦乾坤炉功法合成系统",
+        "description": "实现类 Noita 法器槽位左至右抽取/回绕/触发嵌套编译器 WandCompiler.gd，以及将两张法术卡熔炼压缩为 1 格复合神通卡的乾坤八卦炉 BaguaFurnace.gd。",
+        "status": "pending",
+        "dependencies": [
+          2,
+          3
+        ],
+        "priority": "high",
+        "details": "对应左屏卡片：[[S1.3-八卦乾坤炉功法合成系统]] | 路由轨道：A轨 (#需QA) | 负责角色：总制作人 (05-Dev) + 队友 (01-Analyst) | 推荐模型：Codex 必选攻坚 WandCompiler.gd 算法核心 (复杂度 9/10)。\n必须实现硬性数值安全锁：单次合成倍率 clamp(base_mul, 1.2, 1.8)，触发嵌套最大深度 MAX_TRIGGER_DEPTH = 3 防无限递归死循环。",
+        "testStrategy": "编写单元测试验证：[引雷剑诀(TRIGGER)] -> [一气化三清(MULTICAST 3)] -> [紫霄雷链(MODIFIER)] -> [三昧真火弹(PROJECTILE)] 的编译 AST 树与回绕逻辑 100% 准确。",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "【Codex核心攻坚】编写 WandCompiler.gd 法器槽位抽取、回绕与触发树编译器",
+            "description": "将槽位数组解析为可执行 CastBlock 队列，处理 TRIGGER 载荷挂载、MULTICAST 分支抽取、Deck Wrapping 回绕与乱序洗牌。",
+            "status": "pending",
+            "dependencies": [],
+            "details": "强制锁定 MAX_TRIGGER_DEPTH = 3。"
+          },
+          {
+            "id": 2,
+            "title": "实现 BaguaFurnace.gd 八卦炉二合一槽位压缩与数值 Clamp 安全锁",
+            "description": "合并两张法术原语卡的 element_tags 与 modifier_ops，强制 clamp 倍率在 [1.2, 1.8]，支持 DeepSeek 4.1f 异步赋名与本地配方库 0ms 降级。",
+            "status": "pending",
+            "dependencies": [
+              1
+            ],
+            "details": "释放宝贵的法器槽位空间。"
+          },
+          {
+            "id": 3,
+            "title": "构建 1280x720 横排法器槽位拖拽栏与八卦炉熔炼 UI 面板",
+            "description": "支持玩家在波次间隙横向拖拽调整法术槽位顺序，实时预览编译后的施法链结构。",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "由 Gemini 配合 04-UX 规范实现。"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "S1.4-洪荒山海舆图AI动态奇遇",
+        "description": "实现山海舆图节点探索与 AI 异步奇遇请求器 AIService.gd（2.5秒超时无缝切换本地 300 条精选奇遇库），奇遇抉择直接改造本命法器槽位上限、充能延迟或乱序属性。",
+        "status": "pending",
+        "dependencies": [
+          2,
+          4
+        ],
+        "priority": "medium",
+        "details": "对应左屏卡片：[[S1.4-洪荒山海舆图AI动态奇遇]] | 路由轨道：A轨 (#需QA) | 负责角色：总制作人 (05-Dev) + 队友 (01-Analyst) | 推荐模型：Gemini 负责异步 HTTP、UI 与奇遇 JSON 库量产 (复杂度 6/10)。",
+        "testStrategy": "断网与超时模拟测试：验证拔掉网线或接口超过 2.5 秒时，0 报错无缝从 res://data/events.json 读取本地洪荒奇遇并正确修改法器属性。",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "编写 AIService.gd 异步网关通信与 2.5 秒超时本地缓存降级器",
+            "description": "对接阿里云轻量服务器 DeepSeek 4.1f 代理接口，超时或断网自动切换 res://data/events.json。",
+            "status": "pending",
+            "dependencies": [],
+            "details": "严禁在客户端明文硬编码生产环境 API Key。"
+          },
+          {
+            "id": 2,
+            "title": "批量生成并校对 res://data/events.json 首批洪荒山海奇遇库",
+            "description": "包含不周山、血海、紫霄宫等洪荒因果事件及 wand_Capacity_delta / remove_wand_shuffle 等法器改造奖励。",
+            "status": "pending",
+            "dependencies": [],
+            "details": "由队友统帅 01-Analyst 完成。"
+          },
+          {
+            "id": 3,
+            "title": "实装 1280x720 横屏山海古卷奇遇弹窗与因果报应标记追踪",
+            "description": "展示古风奇遇文本与 2~3 个抉择按钮，点击后通过 EventBus.world_event_resolved 实时刷新法器与角色属性。",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "完成第一阶段 MVP 全链路闭环。"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2026-11-03T00:55:00.000Z",
+      "updated": "2026-11-03T01:06:15.863048+00:00",
+      "description": "《像素修仙：洪荒肉鸽》第一阶段 MVP 任务库（与左屏 Obsidian vault/00-KANBAN.md 及 vault/stories/S1.0~S1.4 实时双向映射）"
+    }
+  }
+}
