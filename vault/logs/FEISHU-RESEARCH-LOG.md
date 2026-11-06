@@ -121,3 +121,46 @@
 ## 三、 Analyst 举一反三：针对《像素修仙：洪荒肉鸽》的转化方案
 1. **法术原语与奇遇转化**：上述关于「@Art-美术 -调研 帮我获取一些古风免商美术素材，然后给UX看，研究适配的交互方案」的完整考据资料已同步写入左屏笔记「vault/logs/FEISHU-RESEARCH-LOG.md」，可直接提炼为「res://data/skills.json」（TRIGGER/MULTICAST/MODIFIER/PROJECTILE 四类原语）或「res://data/events.json」山海奇遇分支；
 2. **数值与首包合规**：转化入表时严格执行圆桌重大决议（首包核心 JSON <=50KB、八卦炉合成倍率锁死 [1.2, 1.8]、同屏弹幕上限 <=150）。
+
+---
+## 🔍 飞书群内直派调研任务 (2026-11-04 02:44:43)
+- **下达人**：`飞书群成员(8f27b5)` | **执行角色**：`ANALYST`
+- **原始指令**：-调研 去搜一下有没有好用的，适合像素化的图片生成网站，生成的素材可用于Godot。搜出来后发给美术看看
+
+## 一、 实时联网深度检索报告：AI 像素画 生成工具 Sprite Sheet Godot PixelLab Aseprite
+- **检索时间**：2026-11-04 02:44:50
+- **有效全文信源数**：共提取 6 篇完整资料（权威百科全文 3 篇 + 深度网页正文 3 篇）
+
+### 1. [AI（完整词条解析）](https://zh.wikipedia.org/zh-cn/AI)
+- **信源类型**：权威百科全文
+- **完整内容摘录**：
+  AI可以指： 人工智能（Artificial Intelligence） 人工智能 (电影)（A.I. Artificial Intelligence），2001年斯蒂芬·斯皮尔伯格（Steven Spielberg）科幻电影 人工授精（Artificial Insemination） 国际特赦组织（Amnesty International） Adobe Illustrator，Adobe系统公司推出的基于向量的图形制作软件。 美国偶像（American Idol），美国真人秀节目 欣赏指数（Appreciation Index），英国电视、广播评价指标 印度航空的IATA编号 瑞士内阿彭策尔州的州份代码 AI (歌手)，日本女性R&B歌手。 艾伦·艾佛森（Allen Iverson），前美国NBA，绰号AI。 绊爱（Kizuna AI），日本的虚拟YouTuber ai (复合元音)， 一些语言的复合母音。 ab initio，拉丁语词汇。 抽象释义（Abstract Interpretation），计算理论中形式语义学的一项概念。
+
+### 2. [Sprite（完整词条解析）](https://zh.wikipedia.org/zh-cn/Sprite)
+- **信源类型**：权威百科全文
+- **完整内容摘录**：
+  Sprite可以指: Sprite (摩托车品牌)，英国摩托车品牌。 sprite (游戏品牌)，日本成人游戏品牌。 雪碧，可口可乐公司所生产的软性饮料。 精灵 (计算机图形学)，指包含于场景中的二维图像或动画。
+
+### 3. [像素画（完整词条解析）](https://zh.wikipedia.org/zh-cn/%E5%83%8F%E7%B4%A0%E7%94%BB)
+- **信源类型**：权威百科全文
+- **完整内容摘录**：
+  像素画是一种以“像素”（Pixel）为基本单位来制作的电脑绘图表现形式。 在电脑绘图的两大类别——位图与向量图——当中，像素画以位图（bitmap）的形式，从电脑最原始的图像表现方法，演变成了一种独立的数字艺术创作风格。此风格通常被人称为“像素艺术”（pixel art），有时也被称为“点绘”（dot art）、“点图”、“点画”、“像素图”、“dot绘”等。
+
+### 4. [What is artificial intelligence (AI)? - IBM](https://www.ibm.com/think/topics/artificial-intelligence)
+- **信源类型**：深度网页正文
+- **完整内容摘录**：
+  By Cole Stryker and Eda Kavlakoglu What is AI? Artificial intelligence (AI) is technology that enables computers and machines to simulate human learning, comprehension, problem solving, decision making, creativity and autonomy. Applications and devices equipped with AI can see and identify objects. They can understand and respond to human language. They can learn from new information and experience. They can make detailed recommendations to users and experts.
+
+### 5. [Home | Microsoft AI](https://microsoft.ai/)
+- **信源类型**：深度网页正文
+- **完整内容摘录**：
+  MAI Cyber 1.1 Flash: Sharper findings and fewer tokens inside MDASH Discover and build with the latest MAI models Foundational model MAI-Cyber-1.1-Flash Learn more A new cybersecurity model built into MDASH, our multi-agent vulnerability identification and remediation harness. Helps your engineering team write better code faster, with a lightweight, agentic model built into GitHub Copilot and VS Code.
+
+### 6. [What is Artificial Intelligence (AI)? | Stanford HAI](https://hai.stanford.edu/ai-definitions/what-is-artificial-intelligence-ai)
+- **信源类型**：深度网页正文
+- **完整内容摘录**：
+  Artificial Intelligence (AI) is a term coined in 1955 by John McCarthy, Stanford's first faculty member in AI, who described it as "the science and engineering of making intelligent machines." Today it is a broad term for computer systems that can perform tasks with human-like intelligence, such as understanding language, recognizing images, learning from data, reasoning, and making decisions.
+
+## 三、 Analyst 举一反三：针对《像素修仙：洪荒肉鸽》的转化方案
+1. **法术原语与奇遇转化**：上述关于「AI 像素画 生成工具 Sprite Sheet Godot PixelLab Aseprite」的完整考据资料已同步写入左屏笔记「vault/logs/FEISHU-RESEARCH-LOG.md」，可直接提炼为「res://data/skills.json」（TRIGGER/MULTICAST/MODIFIER/PROJECTILE 四类原语）或「res://data/events.json」山海奇遇分支；
+2. **数值与首包合规**：转化入表时严格执行圆桌重大决议（首包核心 JSON <=50KB、八卦炉合成倍率锁死 [1.2, 1.8]、同屏弹幕上限 <=150）。

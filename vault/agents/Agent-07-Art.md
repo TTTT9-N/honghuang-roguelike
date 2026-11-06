@@ -2,7 +2,7 @@
 agent_id: bmad-agent-art
 role_slot: "07 - 视觉美术 (Art)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "🔥 执行中：S1.0-T2 (250KB母图集与四类原语色卡)"
+task_status: "📋 待命领卡 (Updated at 2026-11-04 17:14:32)"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-art.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-art.toml"
 invoke_cmd: "@Agent-07-Art (或 @art / @07)"
@@ -72,5 +72,6 @@ handoff_checklist:
 `
 - [x] **[飞书群直派任务 2026-11-04 00:21]** https://blog.csdn.net/sinat_34165087/article/details/73017821 @柳润先生
 
-## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
-- [ ] **[S1.0-T2 · P0 立即执行]** 整合 256×256 灰度像素母图集（<=250KB，Nearest采样）、四类原语边框色卡（紫金/青蓝/翠绿/赤红）及双色流光染色 `.gdshader` 规范
+## 📋 当前已分配原子任务清单 (Updated at 2026-11-04 17:14:32)
+- [x] **[已完成 · S1.0-T2]** `256×256` 灰度像素母图集 (`4.42KB`) 与 `spell_tint_hitflash.gdshader` 双色流光着色器
+- [ ] **[P0 待执行 · S1.6-T2]** 绑定母图集中的四类原语像素边框切片（`frame_TRIGGER/MULTICAST/MODIFIER/PROJECTILE`）、4种弹体纹理切片及八卦炉『混沌至宝』双色流光视觉

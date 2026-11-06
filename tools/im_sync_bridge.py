@@ -29,9 +29,41 @@ EVENT_META = {
     "update":  {"label": "🔄 进度与报告同步 (REPORT)", "color_override": None},
     "review":  {"label": "🧪 提请验收 (READY FOR QA)", "color_override": "orange"},
     "pass":    {"label": "✅ QA验收通过 (GATE PASSED)", "color_override": "green"},
-    "reject":  {"label": "❌ QA门禁拦截 (REJECTED)",   "color_override": "red"},
+    "reject":  {"label": "❌ QA验收不通过 (GATE REJECTED)", "color_override": "red"},
     "blocked": {"label": "⚠️ 遇到阻塞 (BLOCKED)",      "color_override": "red"},
 }
+
+REJECT_PATTERNS = [
+    r"不足以通过",
+    r"尚不足以通过",
+    r"验收不通过",
+    r"不通过验收",
+    r"未通过验收",
+    r"无法通过验收",
+    r"不能通过验收",
+    r"不可通过",
+    r"不予通过",
+    r"拒绝通过",
+    r"结论[：:\s\*]*[^。\n]*(不通过|未通过|不足以|不合格|打回|失败)",
+    r"\[P0[\]，\s\]]",
+    r"\[P1[\]，\s\]]",
+    r"GATE\s*REJECTED",
+]
+
+
+def enforce_qa_verdict_guard(agent_key: str, event_type: str, full_content: str) -> tuple[str, str]:
+    """
+    强制 QA 门禁语义守卫：
+    1. 只要正文或结论中明确出现“不足以通过 / 验收不通过 / [P0] / [P1]”等未达标判定，
+       严禁返回 pass（通过），强制覆写为 reject（❌ QA验收不通过 (GATE REJECTED)），并由 QA 角色播报！
+    2. 非 QA 角色若未附带真正通过的 QA 结论而误传 pass，自动降级为 review（🧪 提请验收）。
+    """
+    for pat in REJECT_PATTERNS:
+        if re.search(pat, full_content, flags=re.IGNORECASE):
+            if event_type in ("pass", "review", "update"):
+                print(f"[QA Verdict Guard] 检测到审查内容存在不通过/P1缺陷判定（匹配规则: {pat}），强制将状态由 '{event_type}' 覆写为 'reject' (❌ QA验收不通过)！")
+                return "qa", "reject"
+    return agent_key, event_type
 
 
 def load_config() -> dict:
@@ -80,7 +112,8 @@ def convert_md_tables_for_feishu(md_text: str) -> str:
 
 def clean_markdown_for_feishu(raw_md: str) -> list[str]:
     """清理 YAML frontmatter，转换表格与多级标题，并按章节切分为适合飞书卡片展示的段落块"""
-    text = re.sub(r"^---\s*\n.*?\n---\s*\n", "", raw_md, count=1, flags=re.DOTALL).strip()
+    text = raw_md.replace("\\n", "\n")
+    text = re.sub(r"^---\s*\n.*?\n---\s*\n", "", text, count=1, flags=re.DOTALL).strip()
     text = convert_md_tables_for_feishu(text)
     # 将 # / ## / ### / #### 全部转换为飞书卡片 100% 原生支持的加粗层级横幅（消灭裸 #### 符号）
     text = re.sub(r"^#\s+(.+)$", r"**【\1】**", text, flags=re.MULTILINE)
@@ -195,12 +228,22 @@ def dispatch_message(
     file_path: str | None = None,
 ) -> None:
     cfg = load_config()
+    summary = summary.replace("\\n", "\n")
 
+    file_body = ""
     if file_path:
         p = Path(file_path)
         if not p.is_absolute():
             p = PROJECT_ROOT / p
-        raw_text = p.read_text(encoding="utf-8")
+        file_body = p.read_text(encoding="utf-8")
+
+    # 强制执行 QA 门禁语义校验：仅对本次要判定为通过/提审的主文本（若只传了 file 则查 file_body，若传了 summary 与 file 则共同检查；
+    # 若 summary 明确声明已完成修复但挂了旧的未通过报告，同样拦截，杜绝“卡片标题写通过、正文却写不足以通过”的自相矛盾！）
+    combined_check_text = f"{summary}\n{file_body}"
+    agent_key, event_type = enforce_qa_verdict_guard(agent_key, event_type, combined_check_text)
+
+    if file_path:
+        raw_text = file_body
         if summary:
             raw_text = f"> 💡 **核心导读**：{summary}\n\n" + raw_text
         chunks = clean_markdown_for_feishu(raw_text)

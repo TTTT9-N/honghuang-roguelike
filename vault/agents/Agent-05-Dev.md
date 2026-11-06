@@ -2,7 +2,7 @@
 agent_id: bmad-agent-dev
 role_slot: "05 - 主程开发 (Dev)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "🔥 执行中：S1.1-T3 (EventBus.gd & DataManager.gd)"
+task_status: "📋 待命领卡 (Updated at 2026-11-04 17:14:32)"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-dev.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-dev.toml"
 invoke_cmd: "@Agent-05-Dev (或 @dev / @05)"
@@ -73,7 +73,8 @@ handoff_checklist:
   - "[ ] 是否已在对应 Story 卡底部追加 `## 🤖 Workbuddy 施工日志`、将卡片拨入『🛡️ QA测试』列并通过 Dev-开发 飞书 Bot 播报？"
 `
 
-## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
-- [ ] **[S1.1-T3 · P0 立即执行]** 编写 `res://src/core/EventBus.gd` 与 `DataManager.gd`（Autoload 全局挂载，校验加载 `wands.json` 与 `skills.json`）
-- [ ] **[S1.2-T1~T3 · P1 待命]** 实现手动/神识托管双模移动、200怪对象池、150弹幕池(万剑归一)与三选一抽取器
-- [ ] **[S1.3-T1~T3 · P1 待命(调Codex)]** 实现 `WandCompiler.gd`（左结合/触发打包<=3/周天回绕）、随时时停拖拽储物袋 UI 与 `BaguaFurnace.gd` 二合一压缩
+## 📋 当前已分配原子任务清单 (Updated at 2026-11-04 17:14:32)
+- [x] **[已完成 · S1.1~S1.3 原型]** 完成 `EventBus.gd`、`DataManager.gd`、`AudioManager.gd`、`WandCompiler.gd`、`BattleSandbox.gd`、`HudController.gd`（全员 `<=199行`）
+- [ ] **[P0 待执行 · S1.5-T3 (调本机 Codex 攻坚)]** 编写 `ModifierEffectProcessor.gd`，实装穿透罡气、螺旋剑阵公转、混沌黑洞牵引聚怪、九幽毒沼、回春吸血、玩家受击扣血及夔牛 Boss 冲锋红线/雷环 AoE
+- [ ] **[P1 待执行 · S1.6-T3]** 编写 `WandFlowVisualizer.gd`，实现槽位触发包裹括号连线、施法游标实时高亮与八卦炉选卡合成弹窗
+- [ ] **[P2 待执行 · S1.4-T2]** 编写 `WorldEventService.gd`（2.5s超时本地降级 + 奇遇改造法器槽位/洗除乱序）

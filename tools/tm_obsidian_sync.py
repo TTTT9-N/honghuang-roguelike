@@ -25,14 +25,16 @@ IM_BRIDGE_PATH = PROJECT_ROOT / "tools" / "im_sync_bridge.py"
 
 # 卡片在 00-KANBAN.md 中的固定展示元数据
 CARD_KANBAN_LINE = {
-    "S1.0": "- [{chk}] [[S1.0-洪荒视觉风格与大创申报准备]] #Week1 #UX与免商素材 #免QA @队友",
-    "S1.1": "- [{chk}] [[S1.1-全局信号总线与数据加载器]] #Week1 #法器与法术原语基座 #需QA @总制作人 @队友",
-    "S1.2": "- [{chk}] [[S1.2-横屏幸存者清屏与自动索敌战斗]] #Week1 #幸存者清屏外壳 #需QA @总制作人",
-    "S1.3": "- [{chk}] [[S1.3-八卦乾坤炉功法合成系统]] #Week2 #Noita法术编程内核 #需QA @总制作人 @队友",
-    "S1.4": "- [{chk}] [[S1.4-洪荒山海舆图AI动态奇遇]] #Week2 #大世界AI联动法器 #需QA @总制作人 @队友",
+    "S1.0": "- [{chk}] [[S1.0-洪荒视觉风格与大创申报准备]] #Week1 #1280x720横屏HUD与视听规范 #免QA直达 @04-UX @07-Art @08-Audio",
+    "S1.1": "- [{chk}] [[S1.1-全局信号总线与数据加载器]] #Week1 #单法器储物袋与23原语基座 #需QA @03-Architect @01-Analyst @05-Dev @06-QA",
+    "S1.2": "- [{chk}] [[S1.2-横屏幸存者清屏与自动索敌战斗]] #Week1 #10波兽潮夔牛Boss与神识挂机 #需QA @05-Dev @01-Analyst @06-QA",
+    "S1.3": "- [{chk}] [[S1.3-八卦乾坤炉功法合成系统]] #Week1 #Noita编译回绕与随时拖拽储物袋 #需QA @05-Dev @04-UX @06-QA",
+    "S1.5": "- [{chk}] [[S1.5-八大道纹实机机制与夔牛Boss技能阶段]] #Week1.5 #八大道纹物理化与Boss技能 #需QA @03-Architect @05-Dev @01-Analyst @08-Audio @06-QA",
+    "S1.6": "- [{chk}] [[S1.6-Noita触发连线可视化与八卦炉选卡面板]] #Week1.5 #触发包裹括号线与八卦炉选卡UI #需QA @04-UX @07-Art @05-Dev @06-QA",
+    "S1.4": "- [{chk}] [[S1.4-洪荒山海舆图AI动态奇遇]] #Week2 #山海奇遇改法器与QA全链路回归 #需QA @01-Analyst @05-Dev @06-QA",
 }
 
-STORY_ID_TO_TM_ID = {"S1.0": 1, "S1.1": 2, "S1.2": 3, "S1.3": 4, "S1.4": 5}
+STORY_ID_TO_TM_ID = {"S1.0": 1, "S1.1": 2, "S1.2": 3, "S1.3": 4, "S1.4": 5, "S1.5": 6, "S1.6": 7}
 TM_ID_TO_STORY_ID = {v: k for k, v in STORY_ID_TO_TM_ID.items()}
 
 # Obsidian 五列状态 ⇄ Task-Master 状态映射

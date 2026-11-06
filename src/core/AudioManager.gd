@@ -45,7 +45,8 @@ func _load_audio_manifest() -> void:
 		_bgm_player.volume_db = float(bgm_cfg.get("volume_db", -6.0))
 		_bgm_player.finished.connect(_on_bgm_finished)
 		add_child(_bgm_player)
-		_bgm_player.play()
+		if DisplayServer.get_name() != "headless":
+			_bgm_player.play()
 
 	var sfx_list: Array = data.get("sfx", []) as Array
 	for item: Variant in sfx_list:
@@ -78,7 +79,7 @@ func toggle_bgm() -> bool:
 
 
 func play_sfx(sfx_id: String, pitch_override: float = -1.0) -> void:
-	if not _sfx_players.has(sfx_id):
+	if DisplayServer.get_name() == "headless" or not _sfx_players.has(sfx_id):
 		return
 	var now_ms: int = Time.get_ticks_msec()
 	var meta: Dictionary = _sfx_meta.get(sfx_id, {}) as Dictionary
@@ -135,3 +136,10 @@ func _connect_event_bus() -> void:
 	EventBus.furnace_fuse_completed.connect(func(_data: Dictionary, _ai: bool) -> void:
 		play_sfx("sfx_bagua_fuse")
 	)
+
+func _exit_tree() -> void:
+	if _bgm_player != null: _bgm_player.stop(); _bgm_player.stream = null
+	for k: Variant in _sfx_players.keys():
+		var p: AudioStreamPlayer = _sfx_players[k] as AudioStreamPlayer
+		if p != null: p.stop(); p.stream = null
+	_sfx_players.clear()

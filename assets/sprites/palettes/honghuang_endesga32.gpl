@@ -1,0 +1,35 @@
+GIMP Palette
+Name: Honghuang_Xianxia_32
+Columns: 8
+# Pure hand-crafted pixel palette for Chinese Honghuang Xianxia Roguelike
+ 24  20  37	Color_K_#181425
+ 30  41  59	Color_D_#1e293b
+ 71  85 105	Color_S_#475569
+148 163 184	Color_M_#94a3b8
+203 213 225	Color_L_#cbd5e1
+226 232 240	Color_C_#e2e8f0
+255 255 255	Color_W_#ffffff
+253 230 138	Color_f_#fde68a
+217 119   6	Color_g_#d97706
+146  64  14	Color_n_#92400e
+ 87  38  14	Color_b_#57260e
+ 46  21   8	Color_z_#2e1508
+ 15  41  42	Color_E_#0f292a
+ 20  83  45	Color_T_#14532d
+ 22 163  74	Color_G_#16a34a
+ 74 222 128	Color_J_#4ade80
+190 242 100	Color_A_#bef264
+ 30  58 138	Color_N_#1e3a8a
+  2 132 199	Color_B_#0284c7
+ 56 189 248	Color_Q_#38bdf8
+103 232 249	Color_I_#67e8f9
+127  29  29	Color_R_#7f1d1d
+220  38  38	Color_H_#dc2626
+234  88  12	Color_O_#ea580c
+245 158  11	Color_Y_#f59e0b
+254 240 138	Color_U_#fef08a
+ 59   7 100	Color_V_#3b0764
+107  33 168	Color_P_#6b21a8
+168  85 247	Color_X_#a855f7
+216 180 254	Color_Z_#d8b4fe
+244 114 182	Color_F_#f472b6

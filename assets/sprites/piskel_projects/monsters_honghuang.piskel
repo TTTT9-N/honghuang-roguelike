@@ -1,0 +1,14 @@
+{
+  "modelVersion": 2,
+  "piskel": {
+    "name": "monsters_honghuang",
+    "description": "《山海经》洪荒五族异兽动画序列帧 (20帧)",
+    "fps": 6,
+    "height": 32,
+    "width": 32,
+    "layers": [
+      "{\"name\":\"Honghuang Xianxia Hand-Crafted Pixel Layer\",\"opacity\":1,\"frameCount\":20,\"chunks\":[{\"layout\":[[0],[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19]],\"base64PNG\":\"data:image/png;base64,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\"}]}"
+    ],
+    "hiddenFrames": []
+  }
+}

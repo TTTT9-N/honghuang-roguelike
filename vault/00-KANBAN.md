@@ -6,7 +6,9 @@ kanban-plugin: board
 
 ## 📋 待办 (Backlog)
 
-- [ ] [[S1.4-洪荒山海舆图AI动态奇遇]] #Week2 #山海奇遇与QA全链路回归 #需QA @01-Analyst @05-Dev @06-QA
+- [ ] [[S1.5-八大道纹实机机制与夔牛Boss技能阶段]] #Week1.5 #八大道纹物理化与Boss技能 #需QA @03-Architect @05-Dev @01-Analyst @08-Audio @06-QA
+- [ ] [[S1.6-Noita触发连线可视化与八卦炉选卡面板]] #Week1.5 #触发包裹括号线与八卦炉选卡UI #需QA @04-UX @07-Art @05-Dev @06-QA
+- [ ] [[S1.4-洪荒山海舆图AI动态奇遇]] #Week2 #山海奇遇改法器与QA全链路回归 #需QA @01-Analyst @05-Dev @06-QA
 
 
 ## 🔥 进行中 (In Progress)

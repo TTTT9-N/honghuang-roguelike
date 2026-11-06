@@ -2,7 +2,7 @@
 agent_id: bmad-agent-pm
 role_slot: "02 - 产品与策划 (PM)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "🔥 统筹中：S1.0 & S1.1 首波双线推进"
+task_status: "📋 统筹调度中 (Updated at 2026-11-04 17:14:32)"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-pm.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-pm.toml"
 invoke_cmd: "@Agent-02-PM (或 @pm / @02)"
@@ -73,6 +73,6 @@ handoff_checklist:
   - "[ ] 是否已运行 `python tools/tm_obsidian_sync.py` 保持左屏 00-KANBAN.md、.taskmaster/tasks.json 与飞书 PM-产品策划 Bot 三端同步？"
 `
 
-## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
-- [x] **[07-GAMEPLAY-DESIGN]** 与总制作人对齐三大核心定案并拆解 S1.0~S1.4 共 12 项原子子任务分发全员
-- [ ] **[看板监控]** 跟踪 Wave 1（S1.0 视听交互 & S1.1 数据信号基座）流转与 A/B 轨验收
+## 📋 当前已分配原子任务清单 (Updated at 2026-11-04 17:14:32)
+- [x] **[已完成 · Week 1 统筹]** 修正 Noita 融合四周里程碑表写入 `AGENTS.md`、锁定三大构筑定案并推进 `S1.0~S1.3` 进入 `🧪 待验收`
+- [ ] **[P0 当前焦点]** 协助总制作人完成 `S1.0~S1.3` 实机验收归档，并按序调度 `[[S1.5]]`（八大道纹与Boss技能）、`[[S1.6]]`（触发包裹连线与八卦炉选卡UI）与 `[[S1.4]]`（山海AI奇遇）

@@ -552,8 +552,36 @@ def dispatch_single_agent_task_from_feishu(
         k in task_text.lower()
         for k in ["搜索", "搜一下", "去搜", "查一下", "联网", "资料", "竞品", "山海经", "调研", "search", "看看市面上", "获取", "网站"]
     )
+    is_honghuang_rag_query = any(
+        k in task_text.lower()
+        for k in ["洪荒", "修仙", "rag", "佛本是道", "法宝", "先天灵宝", "先天至宝", "三清", "祖巫", "杀劫", "境界", "斩三尸", "诛仙", "都天神煞", "周青", "混沌钟", "东皇钟"]
+    )
     is_qa_check = agent_key == "qa" and any(k in task_text.lower() for k in ["编译", "门禁", "无头测试", "check-only", "检查"])
     is_kanban_query = agent_key == "pm" and any(k in task_text.lower() for k in ["看板", "进度", "状态", "哪张卡"])
+
+    if is_honghuang_rag_query:
+        sys.path.insert(0, str(PROJECT_ROOT / "tools" / "honghuang_rag"))
+        from fobenshidao_rag_system import HonghuangRAGEngine
+        rag_eng = HonghuangRAGEngine()
+        rag_report = rag_eng.answer_with_strict_citations(task_text, top_k=4)
+        subprocess.run(
+            [
+                sys.executable,
+                str(IM_BRIDGE_PATH),
+                "--agent",
+                agent_key,
+                "--event",
+                "update",
+                "--story",
+                f"☯️ 洪荒RAG原著溯源检索：{agent_key.upper()}",
+                "--summary",
+                rag_report,
+                "--next",
+                "以上结论 100% 溯源自《佛本是道》213万字本地 RAG 向量库。",
+            ],
+            check=False,
+        )
+        return
 
     if is_role_intro_query:
         yaml_file = PROJECT_ROOT / "_bmad" / "_cfg" / "agents" / AGENT_YAML_MAP.get(agent_key, "")

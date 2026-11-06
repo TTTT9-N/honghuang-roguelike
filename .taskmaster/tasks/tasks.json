@@ -205,11 +205,93 @@
             "details": "完成第一阶段 MVP 全链路闭环。"
           }
         ]
+      },
+      {
+        "id": 6,
+        "title": "S1.5: 八大道纹实机物理机制、黑洞聚怪与夔牛Boss雷环冲锋战",
+        "description": "拆分 ModifierEffectProcessor.gd，将穿透罡气、螺旋剑阵、混沌黑洞牵引、九幽毒沼、回春吸血、玩家受击扣血及夔牛Boss冲锋/雷环技能 100% 物理化实装。",
+        "status": "pending",
+        "dependencies": [
+          3,
+          4
+        ],
+        "priority": "high",
+        "details": "A轨 (#需QA) | 复杂度: 8/10 | 推荐模型: Codex CLI (gpt-6.1-sol) + Gemini",
+        "testStrategy": "Godot 4.7.2 --headless --quit 零报错，单文件 <= 200 行，实机验证穿透、环绕、黑洞牵引与Boss冲锋红线。",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "S1.5-T1 (@Architect): 设计 ModifierEffectProcessor.gd 独立接口契约",
+            "status": "pending",
+            "dependencies": []
+          },
+          {
+            "id": 2,
+            "title": "S1.5-T2 (@Analyst): 补充 monsters.json 夔牛Boss冲锋/雷环参数与八大道纹数值",
+            "status": "pending",
+            "dependencies": [
+              1
+            ]
+          },
+          {
+            "id": 3,
+            "title": "S1.5-T3 (@Dev + Codex): 实装穿透/环绕/毒沼/黑洞聚怪/吸血与Boss技能状态机",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": 4,
+            "title": "S1.5-T4 (@Audio & @QA): 挂载道纹/Boss音效并执行四道质量门禁核验",
+            "status": "pending",
+            "dependencies": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "S1.6: Noita法器触发包裹流光连线可视化与乾坤八卦炉选卡面板",
+        "description": "在顶部法器槽位栏绘制 TRIGGER/MULTICAST 向右吞噬打包的彩色括号连线与末槽周天回绕金色虚线弧，并实装可任选2张卡预览合成结果的乾坤八卦炉弹窗。",
+        "status": "pending",
+        "dependencies": [
+          1,
+          4
+        ],
+        "priority": "high",
+        "details": "A轨 (#需QA) | 复杂度: 6/10 | 推荐模型: Gemini + Codex CLI",
+        "testStrategy": "Godot 4.7.2 --headless --quit 零报错，WandFlowVisualizer.gd <= 200 行，槽位包裹括号连线随调槽实时更新。",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "S1.6-T1 (@UX/UI): 制定触发包裹括号连线与八卦炉双槽选卡预览面板交互规范",
+            "status": "pending",
+            "dependencies": []
+          },
+          {
+            "id": 2,
+            "title": "S1.6-T2 (@Art): 绑定母图集四类原语边框切片与混沌至宝双色流光视觉",
+            "status": "pending",
+            "dependencies": []
+          },
+          {
+            "id": 3,
+            "title": "S1.6-T3 (@Dev & @QA): 编写 WandFlowVisualizer.gd 并通过无头编译门禁",
+            "status": "pending",
+            "dependencies": [
+              1,
+              2
+            ]
+          }
+        ]
       }
     ],
     "metadata": {
       "created": "2026-11-03T00:55:00.000Z",
-      "updated": "2026-11-03T18:31:07.982054+00:00",
+      "updated": "2026-11-06T18:56:42.026676+00:00",
       "description": "《像素修仙：洪荒肉鸽》第一阶段 MVP 任务库（与左屏 Obsidian vault/00-KANBAN.md 及 vault/stories/S1.0~S1.4 实时双向映射）"
     }
   }

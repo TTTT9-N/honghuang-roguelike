@@ -2,7 +2,7 @@
 agent_id: bmad-agent-audio
 role_slot: "08 - 音乐音效 (Audio)"
 persona_status: "已按 BMB 6大要素重写激活 (Standard Track)"
-task_status: "🔥 执行中：S1.0-T3 (350KB 12原子音效与防爆音清单)"
+task_status: "📋 待命领卡 (Updated at 2026-11-04 17:14:32)"
 yaml_sidecar: "_bmad/_cfg/agents/bmm-audio.customize.yaml"
 config_file: "_bmad/custom/bmad-agent-audio.toml"
 invoke_cmd: "@Agent-08-Audio (或 @audio / @08)"
@@ -71,5 +71,6 @@ handoff_checklist:
   - "[ ] 音频资产清单是否已通过 Audio-音频 飞书 Bot 全文播报并同步左屏笔记？"
 `
 
-## 📋 当前已分配原子任务清单 (Assigned Atomic Tasks)
-- [ ] **[S1.0-T3 · P0 立即执行]** 输出 `res://data/audio_manifest.json`（15s国风前奏Loop + 12个短OGG原子音效 <=350KB，锁死 max_polyphony=3、45ms冷却与灵气珠连拾 Pitch 阶梯递增）
+## 📋 当前已分配原子任务清单 (Updated at 2026-11-04 17:14:32)
+- [x] **[已完成 · S1.0-T3]** `audio_manifest.json`、15s 不周山五声调式引子 Loop 与 12 个短促 Chiptune 原子音效 (`50.09KB`)
+- [ ] **[P0 待执行 · S1.5-T4]** 对接八大道纹（冰魄冻结、三昧火尾、紫霄雷链）与夔牛 Boss 狂暴冲锋/雷环技能的专属音效触发与 `max_polyphony <= 3` 限流验证

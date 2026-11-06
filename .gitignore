@@ -49,3 +49,9 @@ node_modules/
 # Task files
 # tasks.json
 # tasks/ 
+
+# Local large RAG raw text & binary vector index (kept locally on disk; lightweight corpus & scripts are tracked)
+data/honghuang_rag/raw/
+data/honghuang_rag/index/
+data/honghuang_rag/chunks.jsonl
+

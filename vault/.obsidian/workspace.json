@@ -11,21 +11,13 @@
             "id": "27972861743d3f42",
             "type": "leaf",
             "state": {
-              "type": "kanban",
+              "type": "markdown",
               "state": {
                 "file": "00-KANBAN.md",
-                "kanbanViewState": {
-                  "kanban-plugin": "board",
-                  "list-collapse": [
-                    false,
-                    false,
-                    false,
-                    false,
-                    false
-                  ]
-                }
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-trello",
+              "icon": "lucide-file",
               "title": "00-KANBAN"
             }
           }
@@ -49,7 +41,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "文件列表"
@@ -102,7 +96,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "00-KANBAN.md",
+                "file": "stories/S1.0-洪荒视觉风格与大创申报准备.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -112,7 +106,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "00-KANBAN 的反向链接列表"
+              "title": "S1.0-洪荒视觉风格与大创申报准备 的反向链接列表"
             }
           },
           {
@@ -121,12 +115,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "00-KANBAN.md",
+                "file": "stories/S1.0-洪荒视觉风格与大创申报准备.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "00-KANBAN 的出链列表"
+              "title": "S1.0-洪荒视觉风格与大创申报准备 的出链列表"
             }
           },
           {
@@ -164,13 +158,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "00-KANBAN.md",
+                "file": "stories/S1.0-洪荒视觉风格与大创申报准备.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "00-KANBAN 的大纲"
+              "title": "S1.0-洪荒视觉风格与大创申报准备 的大纲"
             }
           }
         ]
@@ -188,38 +182,37 @@
       "daily-notes:打开/创建今天的日记": false,
       "templates:插入模板": false,
       "command-palette:打开命令面板": false,
-      "bases:新建数据库": false,
-      "obsidian-kanban:Create new board": false
+      "bases:新建数据库": false
     }
   },
   "active": "27972861743d3f42",
   "lastOpenFiles": [
-    "01-ARCHITECTURE.md",
-    "00-KANBAN.md",
-    "logs/_codex_last_dev_S1.2-S1.3-Week1.md",
-    "logs/_codex_last_qa_S1.1.md",
-    "00-DASHBOARD.md",
-    "agents/Agent-08-Audio.md",
-    "agents/Agent-06-QA.md",
-    "agents/Agent-04-UX.md",
-    "logs/DAILY-LOG.md",
-    "logs/TERMINAL-AGENT-USAGE.md",
     "agents/Agent-05-Dev.md",
-    "agents/Agent-01-Analyst.md",
+    "stories/S1.5-八大道纹实机机制与夔牛Boss技能阶段.md",
+    "logs/_codex_last_dev_S1.0-美术资源整合与动画场景联调.md",
+    "stories/S1.4-洪荒山海舆图AI动态奇遇.md",
+    "00-DASHBOARD.md",
+    "stories/S1.6-Noita触发连线可视化与八卦炉选卡面板.md",
+    "stories/S1.1-全局信号总线与数据加载器.md",
+    "agents/Agent-07-Art.md",
     "agents/Agent-03-Architect.md",
+    "agents/Agent-01-Analyst.md",
+    "agents/Agent-08-Audio.md",
+    "00-KANBAN.md",
+    "01-ARCHITECTURE.md",
+    "02-CONTRACTS.md",
+    "03-PROJECT-CONTEXT.md",
+    "04-TEAM-ROLES.md",
     "05-DEV-RESOURCES.md",
     "06-COMPETITOR-ANALYSIS.md",
-    "04-TEAM-ROLES.md",
-    "03-PROJECT-CONTEXT.md",
-    "02-CONTRACTS.md",
-    "logs/FEISHU-RESEARCH-LOG.md",
     "07-GAMEPLAY-DESIGN.md",
-    "logs/FEISHU-TASK-INBOX.md",
-    "logs/ROUNDTABLE-LOG.md",
-    "agents/Agent-02-PM.md",
+    "logs/_codex_last_dev_S1.2-S1.3-Week1.md",
+    "stories/S1.0-洪荒视觉风格与大创申报准备.md",
+    "stories/S1.3-八卦乾坤炉功法合成系统.md",
     "stories/S1.2-横屏幸存者清屏与自动索敌战斗.md",
-    "agents/Agent-07-Art.md",
-    "stories/S1.1-全局信号总线与数据加载器.md",
+    "logs/FEISHU-TASK-INBOX.md",
+    "logs/_codex_last_qa_S1.1.md",
+    "agents/Agent-06-QA.md",
     "agents"
   ]
 }

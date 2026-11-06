@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "godot-mcp": {
-      "command": "node",
+      "command": "C:/Program Files/nodejs/node.exe",
       "args": [
         "D:/workbuddy work/像素修仙游戏/tools/mcp-servers/node_modules/@satelliteoflove/godot-mcp/dist/cli.js"
       ],
@@ -10,9 +10,9 @@
       }
     },
     "task-master-ai": {
-      "command": "node",
+      "command": "C:/Program Files/nodejs/node.exe",
       "args": [
-        "D:/workbuddy work/像素修仙游戏/tools/mcp-servers/node_modules/task-master-ai/dist/mcp-server.js"
+        "D:/workbuddy work/像素修仙游戏/tools/mcp-servers/task-master-stdio-clean.cjs"
       ],
       "env": {
         "TASK_MASTER_TOOLS": "all",

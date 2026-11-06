@@ -1,88 +1,117 @@
 {
-  "atlas_file": "res://assets/sprites/honghuang_master_atlas.png",
-  "size": [
-    256,
-    256
-  ],
-  "filter": "Nearest",
-  "regions": {
-    "player_cultivator": [
-      0,
-      0,
-      32,
-      32
+  "version": "6.0.0",
+  "created_at": "2026-11-07 01:54:26",
+  "craft_method": "100% Pure Hand-Plotted ASCII Pixel Matrix & Fobenshidao RAG Specification Pipeline",
+  "theme": "Fobenshidao Honghuang Xianxia (Zhou Qing in Apricot-Yellow Robe with Tianwu Bamboo Staff & 5-Colored Light, Headless Xingtian, 6-Clawed 4-Winged Dijiang, Black Wind Mountain Bamboo & Jade Platform)",
+  "palette": "Honghuang Xianxia 32 Colors (1px #181425 Ink Outline, Top-Left 45deg Light)",
+  "sheets": {
+    "master_atlas": {
+      "path": "res://assets/sprites/honghuang_master_atlas.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 19068
+    },
+    "player_sheet": {
+      "path": "res://assets/sprites/player_cultivator_sheet.png",
+      "size": [
+        128,
+        128
+      ],
+      "frame_size": [
+        32,
+        32
+      ],
+      "rows": {
+        "idle_cloud": 0,
+        "move_sword_flight": 1,
+        "attack_sword_art": 2,
+        "cast_zhuxian_array": 3
+      },
+      "bytes": 2102
+    },
+    "tileset_sheet": {
+      "path": "res://assets/sprites/tileset_buzhoushan.png",
+      "size": [
+        128,
+        64
+      ],
+      "tile_size": [
+        16,
+        16
+      ],
+      "bytes": 1947
+    },
+    "monsters_sheet": {
+      "path": "res://assets/sprites/monsters_sheet.png",
+      "size": [
+        256,
+        256
+      ],
+      "rows": {
+        "mob_bone_imp": 0,
+        "mob_blood_bat": 1,
+        "mob_flame_wolf": 2,
+        "mob_frost_serpent": 3,
+        "mob_thunder_ape": 4,
+        "boss_chi_mei": 5,
+        "boss_kui_ox": 5
+      },
+      "bytes": 4313
+    },
+    "icons_sheet": {
+      "path": "res://assets/sprites/wands_and_spells_icons.png",
+      "size": [
+        256,
+        160
+      ],
+      "icon_size": [
+        32,
+        32
+      ],
+      "bytes": 5717
+    },
+    "vfx_sheet": {
+      "path": "res://assets/sprites/vfx_spells_sheet.png",
+      "size": [
+        128,
+        192
+      ],
+      "frame_size": [
+        32,
+        32
+      ],
+      "rows": {
+        "sword": 0,
+        "fire": 1,
+        "thunder": 2,
+        "ice": 3,
+        "taiji_void": 4,
+        "lotus_pill": 5
+      },
+      "bytes": 2742
+    },
+    "landmarks_sheet": {
+      "path": "res://assets/sprites/landmarks_honghuang.png",
+      "size": [
+        512,
+        64
+      ],
+      "frame_size": [
+        64,
+        64
+      ]
+    },
+    "stages": [
+      "res://assets/sprites/stage_kunlun.png",
+      "res://assets/sprites/stage_buzhoushan.png",
+      "res://assets/sprites/stage_liuboshan.png"
     ],
-    "mob_normal": [
-      32,
-      0,
-      32,
-      32
-    ],
-    "mob_elite": [
-      64,
-      0,
-      32,
-      32
-    ],
-    "boss_kui_ox": [
-      96,
-      0,
-      64,
-      64
-    ],
-    "proj_sword": [
-      0,
-      64,
-      32,
-      32
-    ],
-    "proj_orb": [
-      32,
-      64,
-      32,
-      32
-    ],
-    "proj_needle": [
-      64,
-      64,
-      32,
-      32
-    ],
-    "proj_blackhole": [
-      96,
-      64,
-      32,
-      32
-    ],
-    "exp_gem": [
-      128,
-      64,
-      16,
-      16
-    ],
-    "frame_TRIGGER": [
-      0,
-      128,
-      32,
-      32
-    ],
-    "frame_MULTICAST": [
-      32,
-      128,
-      32,
-      32
-    ],
-    "frame_MODIFIER": [
-      64,
-      128,
-      32,
-      32
-    ],
-    "frame_PROJECTILE": [
-      96,
-      128,
-      32,
-      32
+    "sprite_frames": [
+      "res://assets/sprites/player_sprite_frames.tres",
+      "res://assets/sprites/monsters_sprite_frames.tres",
+      "res://assets/sprites/vfx_sprite_frames.tres"
     ]
   }
 }
