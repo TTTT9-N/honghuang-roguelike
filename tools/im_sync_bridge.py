@@ -54,15 +54,16 @@ REJECT_PATTERNS = [
 def enforce_qa_verdict_guard(agent_key: str, event_type: str, full_content: str) -> tuple[str, str]:
     """
     强制 QA 门禁语义守卫：
-    1. 只要正文或结论中明确出现“不足以通过 / 验收不通过 / [P0] / [P1]”等未达标判定，
-       严禁返回 pass（通过），强制覆写为 reject（❌ QA验收不通过 (GATE REJECTED)），并由 QA 角色播报！
-    2. 非 QA 角色若未附带真正通过的 QA 结论而误传 pass，自动降级为 review（🧪 提请验收）。
+    当调用方传入 event_type == "pass"（宣称 QA 验收通过）时，严格扫描正文与结论：
+    一旦发现“不足以通过 / 验收不通过 / [P0] / [P1]”等未达标判定，严禁返回 pass（通过），
+    强制覆写为 reject（❌ QA验收不通过 (GATE REJECTED)），并由 QA 角色播报！
     """
+    if event_type != "pass":
+        return agent_key, event_type
     for pat in REJECT_PATTERNS:
         if re.search(pat, full_content, flags=re.IGNORECASE):
-            if event_type in ("pass", "review", "update"):
-                print(f"[QA Verdict Guard] 检测到审查内容存在不通过/P1缺陷判定（匹配规则: {pat}），强制将状态由 '{event_type}' 覆写为 'reject' (❌ QA验收不通过)！")
-                return "qa", "reject"
+            print(f"[QA Verdict Guard] 检测到审查内容存在不通过/P1缺陷判定（匹配规则: {pat}），强制将状态由 '{event_type}' 覆写为 'reject' (❌ QA验收不通过)！")
+            return "qa", "reject"
     return agent_key, event_type
 
 
